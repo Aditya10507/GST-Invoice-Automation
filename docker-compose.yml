@@ -1,0 +1,16 @@
+services:
+  gst-inbox:
+    build: .
+    container_name: gst-invoice-inbox
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist the database file (Capital 'B' in Backend)
+      - ./Backend/gst_inbox.db:/app/Backend/gst_inbox.db
+      # Persist uploaded files
+      - ./Backend/uploads:/app/Backend/uploads
+      # Persist the watched folder
+      - ./Backend/watched_folder:/app/Backend/watched_folder
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

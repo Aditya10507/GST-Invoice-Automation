@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Scoped scrollbar for the document pane, matching the app palette -->
+<style>
+    .doc-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+    .doc-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    .doc-scroll::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 8px; }
+    .doc-scroll::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+</style>
+
+<!-- BLOCK 1: Header — back link, status, and ownership chips -->
+<div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+    <div>
+        <h2 class="text-xl font-semibold">Review Invoice #{{ inv.id }}</h2>
+        <div class="flex flex-wrap gap-2 mt-2 text-sm">
+            {% if client_name %}
+            <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded">{{ client_name }}</span>
+            {% endif %}
+            <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded">FY {{ inv.financial_year }}</span>
+            <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded uppercase">{{ doc.file_type }}</span>
+            {% if inv.validation_status == "Valid" %}
+            <span class="bg-green-100 text-green-800 px-2 py-1 rounded font-medium">Valid</span>
+            {% else %}
+            <span class="bg-red-100 text-red-800 px-2 py-1 rounded font-medium">Needs Review</span>
+            {% endif %}
+        </div>
+    </div>
+    <a href="/" class="text-blue-600 hover:underline">&larr; Back to Dashboard</a>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+    <!-- BLOCK 2: Original document with zoom (left, sticky) -->
+    <div class="bg-white rounded-lg shadow lg:sticky lg:top-6">
+        <div class="flex items-center justify-between gap-3 border-b p-4">
+            <div class="min-w-0">
+                <h3 class="font-semibold">Original Document</h3>
+                <p class="text-xs text-gray-500 truncate">{{ doc.filename }}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+                {% if doc.file_type != 'pdf' %}
+                <button type="button" id="zoom-out" class="border px-2 py-1 rounded hover:bg-gray-50" aria-label="Zoom out">&minus;</button>
+                <span id="zoom-level" class="text-xs text-gray-600 w-12 text-center">100%</span>
+                <button type="button" id="zoom-in" class="border px-2 py-1 rounded hover:bg-gray-50" aria-label="Zoom in">+</button>
+                <button type="button" id="zoom-reset" class="border px-2 py-1 rounded text-xs hover:bg-gray-50">Reset</button>
+                {% endif %}
+                <a href="{{ doc_url }}" target="_blank" rel="noopener" class="text-blue-600 text-sm hover:underline ml-1">Open &#8599;</a>
+            </div>
+        </div>
+        <div class="doc-scroll p-4 overflow-auto" style="max-height: 640px;">
+            {% if doc.file_type == 'pdf' %}
+                <iframe src="{{ doc_url }}" title="Invoice PDF" class="w-full border rounded" style="height: 600px;"></iframe>
+            {% else %}
+                <img id="doc-image" src="{{ doc_url }}" alt="Scanned invoice"
+                     class="border rounded" style="width: 100%; max-width: none;">
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- BLOCK 3: Failed rules + editable fields (right) -->
+    <div class="bg-white rounded-lg shadow p-4">
+        <h3 class="font-semibold mb-3">Extracted Fields</h3>
+
+        {% if errors %}
+        <div class="bg-red-50 border border-red-200 text-red-700 p-3 rounded mb-4">
+            <p class="font-semibold mb-1">Failed Rules ({{ errors|length }})</p>
+            <ul class="list-disc list-inside text-sm space-y-1">
+                {% for error in errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+            <p class="text-xs mt-2 text-red-600">Compare with the document on the left, correct the fields below, then save.</p>
+        </div>
+        {% else %}
+        <div class="bg-green-50 border border-green-200 text-green-700 p-3 rounded mb-4">
+            <p class="font-semibold">All validation rules passed.</p>
+            <p class="text-xs mt-1">This invoice is clean and included in exports.</p>
+        </div>
+        {% endif %}
+
+        <form action="/review/{{ inv.id }}" method="post" class="space-y-5">
+
+            <!-- Identity fields -->
+            <fieldset class="space-y-3">
+                <legend class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Identity</legend>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="invoice_no" class="block text-sm font-medium">Invoice No</label>
+                        <input id="invoice_no" name="invoice_no" value="{{ inv.invoice_no }}" required
+                               class="border p-2 rounded w-full focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="date" class="block text-sm font-medium">Date (DD-MM-YYYY)</label>
+                        <input id="date" name="date" value="{{ inv.date }}" required
+                               class="border p-2 rounded w-full focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label for="vendor_name" class="block text-sm font-medium">Vendor</label>
+                    <input id="vendor_name" name="vendor_name" value="{{ inv.vendor_name }}" required
+                           class="border p-2 rounded w-full focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+                <div>
+                    <label for="gstin" class="block text-sm font-medium">GSTIN</label>
+                    <input id="gstin" name="gstin" value="{{ inv.gstin }}" required
+                           style="text-transform: uppercase;"
+                           class="border p-2 rounded w-full font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <p id="gstin-count" class="text-xs mt-1 text-gray-500">0 / 15 characters</p>
+                </div>
+            </fieldset>
+
+            <!-- Amount fields -->
+            <fieldset class="space-y-3">
+                <legend class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Amounts</legend>
+                <div>
+                    <label for="taxable_value" class="block text-sm font-medium">Taxable Value</label>
+                    <input id="taxable_value" name="taxable_value" type="number" step="0.01"
+                           value="{{ inv.taxable_value }}" required
+                           class="border p-2 rounded w-full text-right focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label for="cgst" class="block text-sm font-medium">CGST</label>
+                        <input id="cgst" name="cgst" type="number" step="0.01" value="{{ inv.cgst }}" required
+                               class="border p-2 rounded w-full text-right focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="sgst" class="block text-sm font-medium">SGST</label>
+                        <input id="sgst" name="sgst" type="number" step="0.01" value="{{ inv.sgst }}" required
+                               class="border p-2 rounded w-full text-right focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="igst" class="block text-sm font-medium">IGST</label>
+                        <input id="igst" name="igst" type="number" step="0.01" value="{{ inv.igst }}" required
+                               class="border p-2 rounded w-full text-right focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label for="total" class="block text-sm font-medium">Total</label>
+                    <input id="total" name="total" type="number" step="0.01" value="{{ inv.total }}" required
+                           class="border p-2 rounded w-full text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+
+                <!-- Live arithmetic hint, updates as staff type -->
+                <div id="math-check" aria-live="polite" class="text-sm rounded p-2 border bg-gray-50 text-gray-600"></div>
+            </fieldset>
+
+            <!-- Audit attribution -->
+            <div>
+                <label for="changed_by" class="block text-sm font-medium">Your Name (for audit log)</label>
+                <input id="changed_by" name="changed_by" value="staff" required
+                       class="border p-2 rounded w-full focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full font-medium">
+                Save &amp; Re-validate
+            </button>
+            <p class="text-xs text-gray-500 text-center">Every changed field is recorded in the audit log.</p>
+        </form>
+    </div>
+</div>
+
+<script>
+// ==========================================
+// BLOCK 4: Document zoom (images only)
+// ==========================================
+(function () {
+    var img = document.getElementById("doc-image");
+    if (!img) return;                      // PDFs use the browser's own viewer
+    var level = document.getElementById("zoom-level");
+    var scale = 100;
+
+    function apply() {
+        img.style.width = scale + "%";     // width, not transform, so the pane scrolls correctly
+        level.textContent = scale + "%";
+    }
+    document.getElementById("zoom-in").onclick  = function () { scale = Math.min(300, scale + 25); apply(); };
+    document.getElementById("zoom-out").onclick = function () { scale = Math.max(50,  scale - 25); apply(); };
+    document.getElementById("zoom-reset").onclick = function () { scale = 100; apply(); };
+    apply();
+})();
+
+// ==========================================
+// BLOCK 5: Live total check + GSTIN counter
+// ==========================================
+(function () {
+    function num(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? 0 : v;
+    }
+
+    var box = document.getElementById("math-check");
+    function checkMath() {
+        var sum = num("taxable_value") + num("cgst") + num("sgst") + num("igst");
+        var total = num("total");
+        var diff = Math.round((total - sum) * 100) / 100;
+
+        if (Math.abs(diff) <= 0.05) {
+            box.className = "text-sm rounded p-2 border bg-green-50 border-green-200 text-green-700";
+            box.textContent = "Arithmetic matches: taxable + taxes = ₹" + sum.toFixed(2);
+        } else {
+            box.className = "text-sm rounded p-2 border bg-amber-50 border-amber-200 text-amber-800";
+            box.textContent = "Expected total ₹" + sum.toFixed(2) + " — entered ₹" + total.toFixed(2) +
+                              " (off by ₹" + diff.toFixed(2) + ")";
+        }
+    }
+    ["taxable_value", "cgst", "sgst", "igst", "total"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", checkMath);
+    });
+    checkMath();
+
+    var gstin = document.getElementById("gstin");
+    var counter = document.getElementById("gstin-count");
+    function countGstin() {
+        var n = gstin.value.trim().length;
+        counter.textContent = n + " / 15 characters";
+        counter.className = n === 15 ? "text-xs mt-1 text-green-600" : "text-xs mt-1 text-amber-600";
+    }
+    gstin.addEventListener("input", countGstin);
+    countGstin();
+})();
+</script>
+
+{% endblock %}

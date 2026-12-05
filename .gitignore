@@ -1,0 +1,33 @@
+# Python environments and bytecode
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Local runtime data (databases, uploads, watched folder)
+*.db
+*.sqlite
+*.sqlite3
+Backend/uploads/
+Backend/watched_folder/
+
+# Logs
+*.log
+
+# Tooling and editor files
+.freebuff/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- BLOCK 1: Status counts -->
+<div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="bg-white p-4 rounded-lg shadow text-center">
+        <p class="text-3xl font-bold">{{ counts.total }}</p>
+        <p class="text-gray-500">Total Invoices</p>
+    </div>
+    <div class="bg-white p-4 rounded-lg shadow text-center">
+        <p class="text-3xl font-bold text-green-600">{{ counts.valid }}</p>
+        <p class="text-gray-500">Valid (Export-ready)</p>
+    </div>
+    <div class="bg-white p-4 rounded-lg shadow text-center">
+        <p class="text-3xl font-bold text-red-600">{{ counts.review }}</p>
+        <p class="text-gray-500">Needs Review</p>
+    </div>
+</div>
+
+<!-- BLOCK 2: Client filter + management links -->
+<div class="bg-white p-4 rounded-lg shadow mb-6 flex items-center justify-between">
+    <form action="/" method="get" class="flex items-center gap-3">
+        <label class="font-medium">Viewing client:</label>
+        <select name="client_id" onchange="if(this.value) this.form.submit(); else window.location.href='/'" class="border p-2 rounded">
+            <option value="">All Clients</option>
+            {% for c in clients %}
+            <option value="{{ c.id }}" {% if selected_client == c.id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    <div class="flex gap-4 text-sm">
+        <!-- NEW: Audit Log Link -->
+        <a href="/audit" class="text-purple-600 hover:underline font-medium">Audit Logs &rarr;</a>
+        <a href="/clients" class="text-blue-600 hover:underline">Manage Clients &rarr;</a>
+    </div>
+</div>
+
+<!-- BLOCK 3: Upload form (now requires a client) -->
+<!-- BLOCK 3: Upload form (now supports multiple files) -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h2 class="text-lg font-semibold mb-4">Upload Invoices (PDF or Image)</h2>
+    <form action="/upload" method="post" enctype="multipart/form-data" class="flex flex-wrap gap-4 items-end">
+        <div>
+            <label class="block text-sm font-medium mb-1">Client</label>
+            <select name="client_id" required class="border p-2 rounded">
+                {% for c in clients %}
+                <option value="{{ c.id }}" {% if selected_client == c.id %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="flex-1">
+            <label class="block text-sm font-medium mb-1">Select Files (Hold Ctrl/Cmd to select multiple)</label>
+            <!-- Added 'multiple' and changed name to 'files' -->
+            <input type="file" id="file-input" name="files" accept=".pdf,.jpg,.jpeg,.png" multiple required class="border p-2 rounded w-full">
+            <p id="file-count" class="text-xs text-gray-500 mt-1">No files selected</p>
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            Upload &amp; Extract
+        </button>
+    </form>
+</div>
+
+
+
+<!-- BLOCK 4: Export buttons (scoped to the selected client) -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h2 class="text-lg font-semibold mb-4">Export Approved Invoices</h2>
+    <div class="flex gap-4">
+        <a href="/export/csv{% if selected_client %}?client_id={{ selected_client }}{% endif %}"
+           class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Download CSV</a>
+        <a href="/export/tally{% if selected_client %}?client_id={{ selected_client }}{% endif %}"
+           class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Download Tally XML</a>
+        <a href="/export/register{% if selected_client %}?client_id={{ selected_client }}{% endif %}"
+           class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800">Monthly Purchase Register</a>
+    </div>
+    {% if not selected_client %}
+    <p class="text-sm text-gray-500 mt-2">Tip: pick a client above to export only that client's invoices.</p>
+    {% endif %}
+</div>
+
+<!-- BLOCK 5: Invoice table -->
+<div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-lg font-semibold mb-4">Extracted Invoices</h2>
+    <table class="w-full text-left border-collapse">
+        <thead>
+            <tr class="bg-gray-50">
+                <th class="border p-2">Client</th>
+                <th class="border p-2">Invoice No</th>
+                <th class="border p-2">Date</th>
+                <th class="border p-2">FY</th>
+                <th class="border p-2">Vendor</th>
+                <th class="border p-2">GSTIN</th>
+                <th class="border p-2 text-right">Total</th>
+                <th class="border p-2">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inv in invoices %}
+            <tr class="hover:bg-gray-50 align-top">
+                <td class="border p-2">{{ client_names.get(inv.client_id, '—') }}</td>
+                <td class="border p-2">{{ inv.invoice_no }}</td>
+                <td class="border p-2">{{ inv.date }}</td>
+                <td class="border p-2 text-sm">{{ inv.financial_year }}</td>
+                <td class="border p-2">{{ inv.vendor_name }}</td>
+                <td class="border p-2 font-mono text-sm">{{ inv.gstin }}</td>
+                <td class="border p-2 text-right">₹{{ "%.2f"|format(inv.total) }}</td>
+                <td class="border p-2">
+                    {% if inv.validation_status == "Valid" %}
+                        <a href="/review/{{ inv.id }}" class="bg-green-100 text-green-800 text-sm px-2 py-1 rounded hover:bg-green-200">Valid</a>
+                    {% else %}
+                        <a href="/review/{{ inv.id }}" class="bg-red-100 text-red-800 text-sm px-2 py-1 rounded hover:bg-red-200 font-semibold">Needs Review &rarr;</a>
+                        <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+                            {% for error in inv.error_list %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="border p-4 text-center text-gray-500">
+                    No invoices yet. Choose a client and upload a PDF or image to begin.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    document.getElementById('file-input').addEventListener('change', function(e) {
+        var count = e.target.files.length;
+        document.getElementById('file-count').textContent = count + ' file(s) selected';
+    });
+</script>
+
+{% endblock %}
