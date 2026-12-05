@@ -1,9 +1,8 @@
 # Backend/OCR_engine.py
 from liteparse import LiteParse
 
-# Initialize the engine with the OCRia-nano-1 model
-# LiteParse is lightweight and runs efficiently on CPU
-parser = LiteParse(model="ocria-nano-1")
+# LiteParse runs on CPU; enable OCR for scanned images
+parser = LiteParse(ocr_enabled=True)
 
 def extract_text_from_image(image_path: str) -> str:
     """Extracts text from an image using LlamaIndex's OCRia-nano-1 via LiteParse."""
