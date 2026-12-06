@@ -4,7 +4,21 @@
 <!-- BLOCK 1: Header -->
 <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-semibold">Audit Log History</h2>
-    <a href="/" class="text-blue-600 hover:underline">&larr; Back to Dashboard</a>
+    <a href="/{% if selected_client %}?client_id={{ selected_client }}{% endif %}" class="text-blue-600 hover:underline">&larr; Back to Dashboard</a>
+</div>
+
+<!-- BLOCK 1.5: Client filter -->
+<div class="bg-white p-4 rounded-lg shadow mb-6">
+    <form action="/audit" method="get" class="flex items-center gap-3">
+        <label class="font-medium">Viewing client:</label>
+        <select name="client_id" onchange="this.form.submit()" class="border p-2 rounded">
+            <option value="">All Clients</option>
+            {% for c in clients %}
+            <option value="{{ c.id }}" {% if selected_client == c.id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+        <span class="text-sm text-gray-500">Showing the last 100 changes for this view.</span>
+    </form>
 </div>
 
 <!-- BLOCK 2: Audit Log Table -->
@@ -29,7 +43,7 @@
             <tr class="hover:bg-gray-50">
                 <td class="border p-2 text-sm">{{ item.log.changed_at.strftime('%Y-%m-%d %H:%M') }}</td>
                 <td class="border p-2 font-medium">{{ item.log.changed_by }}</td>
-                <td class="border p-2">{{ clients.get(item.client_id, '—') }}</td>
+                <td class="border p-2">{{ client_names.get(item.client_id, '—') }}</td>
                 <td class="border p-2 font-mono text-sm">{{ item.invoice_no }}</td>
                 <td class="border p-2 text-sm">{{ item.log.field_name }}</td>
                 <td class="border p-2 text-sm text-red-600">{{ item.log.old_value }}</td>

@@ -30,7 +30,7 @@
     </form>
     <div class="flex gap-4 text-sm">
         <!-- NEW: Audit Log Link -->
-        <a href="/audit" class="text-purple-600 hover:underline font-medium">Audit Logs &rarr;</a>
+        <a href="/audit{% if selected_client %}?client_id={{ selected_client }}{% endif %}" class="text-purple-600 hover:underline font-medium">Audit Logs &rarr;</a>
         <a href="/clients" class="text-blue-600 hover:underline">Manage Clients &rarr;</a>
     </div>
 </div>
@@ -39,6 +39,21 @@
 <!-- BLOCK 3: Upload form (now supports multiple files) -->
 <div class="bg-white p-6 rounded-lg shadow mb-6">
     <h2 class="text-lg font-semibold mb-4">Upload Invoices (PDF or Image)</h2>
+    {% if rejected %}
+    <div class="bg-amber-50 border border-amber-200 text-amber-800 text-sm p-3 rounded mb-4">
+        {{ rejected }} file(s) were rejected. Only PDF, JPG and PNG files up to 10 MB each are accepted.
+    </div>
+    {% endif %}
+    {% if failed_docs %}
+    <div class="bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded mb-4">
+        <p class="font-semibold mb-1">Files that could not be processed</p>
+        <ul class="list-disc list-inside space-y-1">
+            {% for doc in failed_docs %}
+            <li><span class="font-mono">{{ doc.filename }}</span> &mdash; {{ doc.error_message or "Unknown error" }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
     <form action="/upload" method="post" enctype="multipart/form-data" class="flex flex-wrap gap-4 items-end">
         <div>
             <label class="block text-sm font-medium mb-1">Client</label>
@@ -106,9 +121,9 @@
                 <td class="border p-2 text-right">₹{{ "%.2f"|format(inv.total) }}</td>
                 <td class="border p-2">
                     {% if inv.validation_status == "Valid" %}
-                        <a href="/review/{{ inv.id }}" class="bg-green-100 text-green-800 text-sm px-2 py-1 rounded hover:bg-green-200">Valid</a>
+                        <a href="/review/{{ inv.id }}?client_id={{ inv.client_id }}" class="bg-green-100 text-green-800 text-sm px-2 py-1 rounded hover:bg-green-200">Valid</a>
                     {% else %}
-                        <a href="/review/{{ inv.id }}" class="bg-red-100 text-red-800 text-sm px-2 py-1 rounded hover:bg-red-200 font-semibold">Needs Review &rarr;</a>
+                        <a href="/review/{{ inv.id }}?client_id={{ inv.client_id }}" class="bg-red-100 text-red-800 text-sm px-2 py-1 rounded hover:bg-red-200 font-semibold">Needs Review &rarr;</a>
                         <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
                             {% for error in inv.error_list %}
                             <li>{{ error }}</li>

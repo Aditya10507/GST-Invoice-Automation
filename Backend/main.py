@@ -15,7 +15,7 @@ from typing import List, Optional
 
 import fitz
 from fastapi import FastAPI, File, UploadFile, Form, Request, Depends, HTTPException
-from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi.responses import HTMLResponse, RedirectResponse, Response, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session
 from passlib.context import CryptContext
 
 from database import SessionLocal, Client, Document, Invoice, AuditLog, Staff
-from Validation_engine import run_full_validation
+from Validation_engine import run_full_validation, normalize_gstin
 from OCR_engine import extract_text_from_image
 
 # ==========================================
@@ -35,13 +35,20 @@ UPLOAD_DIR = BASE_DIR / "uploads"
 WATCHED_DIR = BASE_DIR / "watched_folder"
 
 app = FastAPI()
-# Secret key for session cookies (change this in production)
-app.add_middleware(SessionMiddleware, secret_key="super-secret-key-change-me")
+# Secret key for session cookies. Set SESSION_SECRET in the environment for real use;
+# the fallback below only keeps local development working.
+SESSION_SECRET = os.environ.get("SESSION_SECRET", "dev-only-secret")
+if SESSION_SECRET == "dev-only-secret":
+    print("WARNING: SESSION_SECRET is not set, using the insecure development key.")
+app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET)
 
 templates = Jinja2Templates(directory=str(FRONTEND_DIR))
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 os.makedirs(WATCHED_DIR, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
+
+ALLOWED_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png"}
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB per file
+WATCHER_STATE = {"alive": False, "last_scan": None}
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
@@ -125,7 +132,7 @@ def parse_text_to_dict(text: str) -> dict:
         "invoice_no": f"INV-{inv_no.group(1)}" if inv_no else "UNKNOWN",
         "date": date.group(1) if date else "UNKNOWN",
         "vendor_name": vendor.group(1).strip() if vendor else "UNKNOWN",
-        "gstin": gstin.group(1) if gstin else "UNKNOWN",
+        "gstin": normalize_gstin(gstin.group(1)) if gstin else "UNKNOWN",
         "taxable_value": clean_number(taxable.group(1)) if taxable else 0.0,
         "cgst": clean_number(cgst.group(1)) if cgst else 0.0,
         "sgst": clean_number(sgst.group(1)) if sgst else 0.0,
@@ -145,19 +152,48 @@ def verify_client(client_id: int, db: Session) -> Client:
     if not client: raise HTTPException(status_code=400, detail="Client does not exist.")
     return client
 
+def get_client_invoice(invoice_id: int, client_id: int, db: Session) -> Invoice:
+    """Loads an invoice, but only when it belongs to the requested client."""
+    verify_client(client_id, db)
+    inv = db.query(Invoice).filter(Invoice.id == invoice_id, Invoice.client_id == client_id).first()
+    if not inv:
+        raise HTTPException(status_code=404, detail="Invoice does not exist for this client.")
+    return inv
+
+def save_upload(file: UploadFile) -> Path:
+    """Validates an upload and stores it under a name that never overwrites an existing file."""
+    ext = Path(file.filename).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(status_code=400, detail=f"'{file.filename}': only PDF, JPG and PNG files are accepted.")
+
+    contents = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(contents) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=400, detail=f"'{file.filename}' is larger than 10 MB.")
+
+    dest = UPLOAD_DIR / Path(file.filename).name
+    counter = 1
+    while dest.exists():
+        dest = UPLOAD_DIR / f"{Path(file.filename).stem}_{counter}{ext}"
+        counter += 1
+
+    with open(dest, "wb") as buffer:
+        buffer.write(contents)
+    return dest
+
 def process_single_file(file_path: Path, client_id: int):
     db = SessionLocal()
+    doc_id = None
     try:
         file_type = file_path.suffix.lower().lstrip('.')
-        doc = Document(client_id=client_id, filename=file_path.name, file_type=file_type, status="processed")
+        doc = Document(client_id=client_id, filename=file_path.name, file_type=file_type, status="pending")
         db.add(doc); db.commit(); db.refresh(doc)
-        
+        doc_id = doc.id
+
         if file_type in ["jpg", "jpeg", "png"]:
             raw_text = extract_text_from_image(str(file_path))
         else:
-            doc_pdf = fitz.open(str(file_path))
-            raw_text = doc_pdf[0].get_text()
-            doc_pdf.close()
+            with fitz.open(str(file_path)) as doc_pdf:
+                raw_text = doc_pdf[0].get_text()
 
         data = parse_text_to_dict(raw_text)
         financial_year = get_financial_year(data["date"])
@@ -170,17 +206,28 @@ def process_single_file(file_path: Path, client_id: int):
             cgst=data["cgst"], sgst=data["sgst"], igst=data["igst"], total=data["total"],
             validation_status=report["status"], validation_errors=json.dumps(report["errors"]),
         )
+        doc.status = "processed"
         db.add(inv); db.commit()
         print(f"Processed: {file_path.name}")
     except Exception as e:
-        print(f"Error processing {file_path.name}: {e}")
         db.rollback()
+        print(f"Error processing {file_path.name}: {e}")
+        # Keep the failure on the document row so it is visible in the UI, not only in the log.
+        if doc_id is not None:
+            failed_doc = db.query(Document).filter(Document.id == doc_id).first()
+            if failed_doc:
+                failed_doc.status = "failed"
+                # Keep the message readable in the UI: no absolute server paths.
+                failed_doc.error_message = str(e).replace(str(BASE_DIR), "")[:1000]
+                db.commit()
     finally:
         db.close()
 
 def watch_folders():
     while True:
         try:
+            WATCHER_STATE["alive"] = True
+            WATCHER_STATE["last_scan"] = datetime.utcnow().isoformat(timespec="seconds")
             db = SessionLocal()
             clients = {c.name.lower(): c.id for c in db.query(Client).all()}
             db.close()
@@ -205,11 +252,30 @@ def watch_folders():
             print(f"Watcher error: {e}")
         time.sleep(5)
 
+@app.get("/health")
+def health(db: Session = Depends(get_db)):
+    """Readiness check for the database and the watched-folder worker."""
+    try:
+        client_count = db.query(Client).count()
+        db_ok = True
+    except Exception as e:
+        client_count, db_ok = 0, False
+        print(f"Health check: database unavailable: {e}")
+    watcher_ok = WATCHER_STATE["alive"]
+    return JSONResponse(
+        status_code=200 if (db_ok and watcher_ok) else 503,
+        content={
+            "status": "ok" if (db_ok and watcher_ok) else "degraded",
+            "database": {"ok": db_ok, "clients": client_count},
+            "watcher": {"running": watcher_ok, "last_scan": WATCHER_STATE["last_scan"]},
+        },
+    )
+
 # ==========================================
 # BLOCK 4: Protected App Routes
 # ==========================================
 @app.get("/", response_class=HTMLResponse)
-def dashboard(request: Request, client_id: str = None, db: Session = Depends(get_db)):
+def dashboard(request: Request, client_id: str = None, rejected: str = None, db: Session = Depends(get_db)):
     require_login(request)
     staff = get_current_staff(request)
     c_id = int(client_id) if client_id else None
@@ -218,6 +284,9 @@ def dashboard(request: Request, client_id: str = None, db: Session = Depends(get
     query = db.query(Invoice)
     if c_id: query = query.filter(Invoice.client_id == c_id)
     invoices = query.order_by(Invoice.id.desc()).all()
+    failed_query = db.query(Document).filter(Document.status == "failed")
+    if c_id: failed_query = failed_query.filter(Document.client_id == c_id)
+    failed_docs = failed_query.order_by(Document.id.desc()).limit(10).all()
     counts = {
         "total": len(invoices),
         "valid": sum(1 for i in invoices if i.validation_status == "Valid"),
@@ -226,6 +295,7 @@ def dashboard(request: Request, client_id: str = None, db: Session = Depends(get
     return templates.TemplateResponse("index.html", {
         "request": request, "staff": staff, "invoices": invoices, "counts": counts,
         "clients": clients, "selected_client": c_id, "client_names": client_names,
+        "failed_docs": failed_docs, "rejected": int(rejected) if rejected else 0,
     })
 
 @app.get("/clients", response_class=HTMLResponse)
@@ -249,19 +319,22 @@ def add_client(request: Request, name: str = Form(...), db: Session = Depends(ge
 def upload_file(request: Request, files: List[UploadFile] = File(...), client_id: int = Form(...), db: Session = Depends(get_db)):
     require_login(request)
     client = verify_client(client_id, db)
+    rejected = []
     for file in files:
         try:
-            file_path = UPLOAD_DIR / file.filename
-            with open(file_path, "wb") as buffer: shutil.copyfileobj(file.file, buffer)
-            process_single_file(file_path, client.id)
-        except Exception as e: print(f"Failed: {file.filename}: {e}")
-    return RedirectResponse(url=f"/?client_id={client.id}", status_code=303)
+            process_single_file(save_upload(file), client.id)
+        except HTTPException as e:
+            rejected.append(e.detail)
+            print(f"Rejected: {e.detail}")
+    url = f"/?client_id={client.id}"
+    if rejected: url += f"&rejected={len(rejected)}"
+    return RedirectResponse(url=url, status_code=303)
 
 @app.get("/review/{invoice_id}", response_class=HTMLResponse)
-def review_page(invoice_id: int, request: Request, db: Session = Depends(get_db)):
+def review_page(invoice_id: int, request: Request, client_id: int, db: Session = Depends(get_db)):
     require_login(request)
     staff = get_current_staff(request)
-    inv = db.query(Invoice).filter(Invoice.id == invoice_id).first()
+    inv = get_client_invoice(invoice_id, client_id, db)
     doc = db.query(Document).filter(Document.id == inv.document_id).first()
     client = db.query(Client).filter(Client.id == inv.client_id).first()
     return templates.TemplateResponse("review.html", {
@@ -271,13 +344,13 @@ def review_page(invoice_id: int, request: Request, db: Session = Depends(get_db)
     })
 
 @app.post("/review/{invoice_id}")
-def save_review(request: Request, invoice_id: int, invoice_no: str = Form(...), date: str = Form(...), 
+def save_review(request: Request, invoice_id: int, client_id: int, invoice_no: str = Form(...), date: str = Form(...), 
                 vendor_name: str = Form(...), gstin: str = Form(...), taxable_value: float = Form(...),
                 cgst: float = Form(...), sgst: float = Form(...), igst: float = Form(...), total: float = Form(...),
                 db: Session = Depends(get_db)):
     require_login(request)
     staff = get_current_staff(request)
-    inv = db.query(Invoice).filter(Invoice.id == invoice_id).first()
+    inv = get_client_invoice(invoice_id, client_id, db)
     new_values = {"invoice_no": invoice_no, "date": date, "vendor_name": vendor_name, "gstin": gstin.upper(),
                   "taxable_value": taxable_value, "cgst": cgst, "sgst": sgst, "igst": igst, "total": total}
     for field, new_value in new_values.items():
@@ -290,29 +363,42 @@ def save_review(request: Request, invoice_id: int, invoice_no: str = Form(...), 
     inv.validation_status = report["status"]
     inv.validation_errors = json.dumps(report["errors"])
     db.commit()
-    return RedirectResponse(url=f"/review/{invoice_id}", status_code=303)
+    return RedirectResponse(url=f"/review/{invoice_id}?client_id={client_id}", status_code=303)
 
 # ==========================================
 # BLOCK 5: Audit Log Viewer
 # ==========================================
 @app.get("/audit", response_class=HTMLResponse)
-def audit_logs(request: Request, db: Session = Depends(get_db)):
+def audit_logs(request: Request, client_id: str = None, db: Session = Depends(get_db)):
     require_login(request)
     staff = get_current_staff(request)
-    # Only admins can view all logs, or restrict as needed. For now, everyone can view.
-    logs = db.query(AuditLog).order_by(AuditLog.changed_at.desc()).limit(100).all()
+    c_id = int(client_id) if client_id else None
+    account = db.query(Staff).filter(Staff.username == staff).first()
+    is_admin = bool(account and account.is_admin)
+
+    logs = db.query(AuditLog)
+    if c_id:
+        # Scope the log to invoices of one client only.
+        client_invoice_ids = [row[0] for row in db.query(Invoice.id).filter(Invoice.client_id == c_id)]
+        logs = logs.filter(AuditLog.invoice_id.in_(client_invoice_ids))
+    elif not is_admin:
+        # Staff without admin rights see only their own edits across clients.
+        logs = logs.filter(AuditLog.changed_by == staff)
+    logs = logs.order_by(AuditLog.changed_at.desc()).limit(100)
+
     # Enrich logs with invoice numbers for readability
     enriched_logs = []
-    for log in logs:
+    for log in logs.all():
         inv = db.query(Invoice).filter(Invoice.id == log.invoice_id).first()
         enriched_logs.append({
             "log": log,
             "invoice_no": inv.invoice_no if inv else "Unknown",
             "client_id": inv.client_id if inv else None
         })
-    clients = {c.id: c.name for c in db.query(Client).all()}
+    clients = db.query(Client).order_by(Client.name).all()
     return templates.TemplateResponse("audit.html", {
-        "request": request, "staff": staff, "logs": enriched_logs, "clients": clients
+        "request": request, "staff": staff, "logs": enriched_logs,
+        "clients": clients, "client_names": {c.id: c.name for c in clients}, "selected_client": c_id,
     })
 
 # ==========================================

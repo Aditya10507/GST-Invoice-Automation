@@ -2,7 +2,7 @@
 
 import json
 from datetime import datetime
-from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, Text, ForeignKey, Boolean
+from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, Text, ForeignKey, Boolean, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 engine = create_engine("sqlite:///./gst_inbox.db", connect_args={"check_same_thread": False})
@@ -29,6 +29,7 @@ class Document(Base):
     filename = Column(String)
     file_type = Column(String)
     status = Column(String, default="pending")
+    error_message = Column(Text)
     uploaded_at = Column(DateTime, default=datetime.utcnow)
 
 class Invoice(Base):
@@ -66,3 +67,16 @@ class AuditLog(Base):
     changed_at = Column(DateTime, default=datetime.utcnow)
 
 Base.metadata.create_all(bind=engine)
+
+# create_all() never changes an existing table, so add columns introduced after
+# the first release in place (SQLite has no migration tool in this project).
+def ensure_column(table: str, column: str, ddl_type: str):
+    with engine.begin() as conn:
+        existing = {row[1] for row in conn.execute(text(f"PRAGMA table_info({table})"))}
+        if column not in existing:
+            conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl_type}"))
+
+try:
+    ensure_column("documents", "error_message", "TEXT")
+except Exception as e:
+    print(f"Could not update the documents table: {e}")
