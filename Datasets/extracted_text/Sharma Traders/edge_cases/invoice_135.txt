@@ -1,0 +1,9 @@
+TAX INVOICE: INV-4834
+Date: 09-07-2026
+Vendor: Pant-Zachariah
+GSTIN: 19CJPLV9174L1ZH
+Item | Qty | Rate
+Books | 3 | 250
+Taxable Value: 750.00
+CGST: 0.00 | SGST: 0.00 | IGST: 0.00
+TOTAL: 750.00

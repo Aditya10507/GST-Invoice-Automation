@@ -1,0 +1,9 @@
+TAX INVOICE: INV-6832
+Date: 07-10-2026
+Vendor: Gour Group
+GSTIN: 27JUEXT9448C1Z4
+Item | Qty | Rate
+Sit Labore | 8 | 150
+Taxable Value: 1,200.00
+CGST: 108.00 | SGST: 108.00 | IGST: 0.00
+TOTAL: 1,416.00

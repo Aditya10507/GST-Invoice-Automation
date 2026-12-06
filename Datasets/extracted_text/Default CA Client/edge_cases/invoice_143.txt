@@ -1,0 +1,9 @@
+TAX INVOICE: INV-5748
+Date: 20-11-2026
+Vendor: Kakar-Randhawa
+GSTIN: 33WTXLE6118E1ZV
+Item | Qty | Rate
+Machinery Unit | 25 | 485000
+Taxable Value: 12,125,000.00
+CGST: 1,091,250.00 | SGST: 1,091,250.00 | IGST: 0.00
+TOTAL: 14,307,500.00

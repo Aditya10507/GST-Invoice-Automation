@@ -1,0 +1,10 @@
+TAX INVOICE: INV-3325
+Date: 26-05-2026
+Vendor: Bhardwaj PLC
+GSTIN: 27UBBRR9937A1ZC
+Item | Qty | Rate
+Ipsum Ullam | 2 | 1250
+Velit Tempora | 8 | 4800
+Taxable Value: 40,900.00
+CGST: 3,681.00 | SGST: 3,835.00 | IGST: 0.00
+TOTAL: 48,416.00

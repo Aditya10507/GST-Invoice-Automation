@@ -1,0 +1,11 @@
+TAX INVOICE: INV-7161
+Date: 03-09-2026
+Vendor: Comar-Pillay
+GSTIN: 07NMNOF7538P1ZF
+Item | Qty | Rate
+Atque Accusantium | 5 | 480
+Error Sit | 6 | 150
+Doloremque Libero | 2 | 150
+Taxable Value: 3,600.00
+CGST: 324.00 | SGST: 324.00 | IGST: 0.00
+TOTAL: 4,349.00

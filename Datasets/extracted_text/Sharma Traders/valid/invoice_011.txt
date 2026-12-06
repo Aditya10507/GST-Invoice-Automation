@@ -1,0 +1,10 @@
+TAX INVOICE: INV-8961
+Date: 26-05-2026
+Vendor: Khosla-Ramakrishnan
+GSTIN: 36SDJQH8574A1ZT
+Item | Qty | Rate
+Numquam Numquam | 1 | 480
+Suscipit Eum | 2 | 2400
+Taxable Value: 5,280.00
+CGST: 0.00 | SGST: 0.00 | IGST: 264.00
+TOTAL: 5,544.00

@@ -1,0 +1,9 @@
+TAX INVOICE: INV-3668
+Date: 02-09-2026
+Vendor: Ravi-Swamy
+GSTIN: 07TETDQ4158M1Z0
+Item | Qty | Rate
+Eius Nesciunt | 6 | 1250
+Taxable Value: 7,500.00
+CGST: 0.00 | SGST: 0.00 | IGST: 375.00
+TOTAL: 7,875.00

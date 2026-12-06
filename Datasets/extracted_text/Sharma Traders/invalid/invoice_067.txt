@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9882
+Date: 06-04-2026
+Vendor: Muni-Kothari
+GSTIN: 29UOBYG2894Z1ZX
+Item | Qty | Rate
+Tempore Magnam | 3 | 480
+Taxable Value: 1,440.00
+CGST: 86.40 | SGST: 86.40 | IGST: 0.00
+TOTAL: 1,612.80

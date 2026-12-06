@@ -1,0 +1,9 @@
+TAX INVOICE: INV-7610
+Date: 11-08-2026
+Vendor: Luthra and Sons
+GSTIN: 09DBNUR3214I1Z5
+Item | Qty | Rate
+Officia Odit | 7 | 275
+Taxable Value: 1,925.00
+CGST: 173.25 | SGST: 173.25 | IGST: 346.50
+TOTAL: 2,618.00

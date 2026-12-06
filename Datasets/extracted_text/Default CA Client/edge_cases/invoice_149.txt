@@ -1,0 +1,10 @@
+TAX INVOICE: INV-7059
+Date: 08-05-2026
+Vendor: Raj and Sons
+GSTIN: 29CPCGM4651B1ZZ
+Item | Qty | Rate
+Neque Nihil | 2 | 4800
+Nemo Aliquid | 8 | 1250
+Taxable Value: 19,600.00
+CGST: 1,176.00 | SGST: 1,176.00 | IGST: 0.00
+TOTAL: 21,952.00

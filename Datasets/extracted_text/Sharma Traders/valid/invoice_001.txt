@@ -1,0 +1,9 @@
+TAX INVOICE: INV-5017
+Date: 15-07-2026
+Vendor: Nadkarni, Pall and Rama
+GSTIN: 07OUJBO9188U1Z4
+Item | Qty | Rate
+Saepe Atque | 5 | 2400
+Taxable Value: 12,000.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,440.00
+TOTAL: 13,440.00

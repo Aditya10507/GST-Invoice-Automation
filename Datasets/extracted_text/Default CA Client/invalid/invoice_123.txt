@@ -1,0 +1,11 @@
+TAX INVOICE: INV-5096
+Date: 12-10-2026
+Vendor: Master and Sons
+GSTIN: 07FQLUU9324K1ZX
+Item | Qty | Rate
+Natus Quam | 8 | 150
+Officia Molestias | 7 | 960
+Blanditiis Culpa | 9 | 4800
+Taxable Value: 51,120.00
+CGST: 4,600.80 | SGST: 4,600.80 | IGST: 0.00
+TOTAL: 61,100.60

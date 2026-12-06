@@ -1,0 +1,11 @@
+TAX INVOICE: INV-9089
+Date: 03-05-2026
+Vendor: Misra-Sibal
+GSTIN: 27DNOUB1348H1ZX
+Item | Qty | Rate
+Repudiandae Veritatis | 3 | 150
+Debitis Reprehenderit | 9 | 275
+Sequi Quasi | 2 | 3600
+Taxable Value: 10,125.00
+CGST: 911.25 | SGST: 911.25 | IGST: 0.00
+TOTAL: 12,758.50

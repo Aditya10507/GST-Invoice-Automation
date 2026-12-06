@@ -1,0 +1,9 @@
+TAX INVOICE: INV-5001
+Date: 25-06-2026
+Vendor: Tata and Sons
+GSTIN: 33JSLAY6426J1Z9
+Item | Qty | Rate
+Esse Odit | 1 | 1250
+Taxable Value: 1,250.00
+CGST: 0.00 | SGST: 0.00 | IGST: 225.00
+TOTAL: 1,475.00

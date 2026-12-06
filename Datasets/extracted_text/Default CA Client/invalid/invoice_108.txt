@@ -1,0 +1,9 @@
+TAX INVOICE: INV-2736
+Date: 29-09-2026
+Vendor: Kapoor-Narain
+GSTIN: 33HLDLB5482I1Z3
+Item | Qty | Rate
+Ipsa Quaerat | 3 | 3600
+Taxable Value: 10,800.00
+CGST: 972.00 | SGST: 972.00 | IGST: 1,944.00
+TOTAL: 14,688.00

@@ -1,0 +1,11 @@
+TAX INVOICE: INV-4020
+Date: 13-05-2026
+Vendor: Srinivasan, Borra and Pillay
+GSTIN: 36TDJAK3657V1ZF
+Item | Qty | Rate
+Voluptatum Eligendi | 2 | 2400
+Tempore Sunt | 9 | 1250
+Dolores Molestiae | 1 | 150
+Taxable Value: 16,200.00
+CGST: 972.00 | SGST: 972.00 | IGST: 0.00
+TOTAL: 18,525.00

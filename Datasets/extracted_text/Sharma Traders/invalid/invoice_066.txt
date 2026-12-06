@@ -1,0 +1,9 @@
+TAX INVOICE: INV-7482
+Date: 21-09-2026
+Vendor: Madan PLC
+GSTIN: 29XZUXK6271I1ZX
+Item | Qty | Rate
+Molestias Sequi | 7 | 1250
+Taxable Value: 8,750.00
+CGST: 787.50 | SGST: 787.50 | IGST: 0.00
+TOTAL: 10,325.00

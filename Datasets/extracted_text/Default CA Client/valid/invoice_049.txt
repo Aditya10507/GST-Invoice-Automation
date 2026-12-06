@@ -1,0 +1,9 @@
+TAX INVOICE: INV-7838
+Date: 27-07-2026
+Vendor: Deshpande, Vig and Chaudhari
+GSTIN: 36YKOUT3345O1Z4
+Item | Qty | Rate
+At Reprehenderit | 9 | 480
+Taxable Value: 4,320.00
+CGST: 259.20 | SGST: 259.20 | IGST: 0.00
+TOTAL: 4,838.40

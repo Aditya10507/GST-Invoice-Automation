@@ -1,0 +1,9 @@
+TAX INVOICE: INV-5787
+Date: 13-11-2026
+Vendor: Swamy Ltd
+GSTIN: 24BDOUV5764V1ZX
+Item | Qty | Rate
+Accusantium Modi | 3 | 480
+Taxable Value: 1,440.00
+CGST: 86.40 | SGST: 86.40 | IGST: 0.00
+TOTAL: 2,005.80

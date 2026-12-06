@@ -1,0 +1,10 @@
+TAX INVOICE: INV-1330
+Date: 24-09-2026
+Vendor: Rajan-Sura
+GSTIN: 24FGPOL6440H1ZA
+Item | Qty | Rate
+Minus Quidem | 8 | 480
+Optio Nesciunt | 5 | 2400
+Taxable Value: 15,840.00
+CGST: 0.00 | SGST: 0.00 | IGST: 792.00
+TOTAL: 16,632.00

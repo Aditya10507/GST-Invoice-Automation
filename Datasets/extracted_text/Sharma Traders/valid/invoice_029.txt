@@ -1,0 +1,10 @@
+TAX INVOICE: INV-3893
+Date: 23-04-2026
+Vendor: Mahal PLC
+GSTIN: 33MZMZB4484X1Z1
+Item | Qty | Rate
+Iure Voluptatibus | 7 | 1250
+Dolor Consequatur | 8 | 2400
+Taxable Value: 27,950.00
+CGST: 2,515.50 | SGST: 2,515.50 | IGST: 0.00
+TOTAL: 32,981.00

@@ -1,0 +1,9 @@
+TAX INVOICE: INV-6980
+Date: 07-09-2026
+Vendor: Chanda PLC
+GSTIN: 07TBOZE1336R1ZF
+Item | Qty | Rate
+Tenetur Modi | 10 | 4800
+Taxable Value: 48,000.00
+CGST: 0.00 | SGST: 0.00 | IGST: 5,760.00
+TOTAL: 53,760.00

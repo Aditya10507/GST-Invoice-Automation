@@ -1,0 +1,9 @@
+TAX INVOICE: INV-7465
+Date: 18-05-2026
+Vendor: Bala and Sons
+GSTIN: 07JJTKI3601J1Z1
+Item | Qty | Rate
+Consequatur Corporis | 1 | 960
+Taxable Value: 960.00
+CGST: 86.40 | SGST: 86.40 | IGST: 0.00
+TOTAL: 1,210.80

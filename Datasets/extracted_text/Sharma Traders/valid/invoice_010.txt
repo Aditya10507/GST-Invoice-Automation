@@ -1,0 +1,9 @@
+TAX INVOICE: INV-2240
+Date: 21-04-2026
+Vendor: Dewan Inc
+GSTIN: 09JHEFI3604T1ZK
+Item | Qty | Rate
+Dicta Vel | 2 | 275
+Taxable Value: 550.00
+CGST: 33.00 | SGST: 33.00 | IGST: 0.00
+TOTAL: 616.00

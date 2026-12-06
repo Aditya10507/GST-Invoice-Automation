@@ -1,0 +1,9 @@
+TAX INVOICE: INV-1586
+Date: 20-10-2026
+Vendor: Comar LLC
+GSTIN: 24DTVWH9546K1Z5
+Item | Qty | Rate
+Tenetur Eos | 10 | 3600
+Taxable Value: 36,000.00
+CGST: 3,240.00 | SGST: 3,240.00 | IGST: 6,480.00
+TOTAL: 48,960.00

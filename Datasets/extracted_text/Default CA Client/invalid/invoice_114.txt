@@ -1,0 +1,9 @@
+TAX INVOICE: INV-3745
+Date: 08-10-2026
+Vendor: Barad, Shroff and Suri
+GSTIN: 24OQXZY8627G1ZK
+Item | Qty | Rate
+Autem Voluptatem | 2 | 960
+Taxable Value: 1,920.00
+CGST: 115.20 | SGST: 115.20 | IGST: 0.00
+TOTAL: 2,537.40

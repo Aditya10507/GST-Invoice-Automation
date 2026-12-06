@@ -1,0 +1,11 @@
+TAX INVOICE: INV-6837
+Date: 05-07-2026
+Vendor: Acharya and Sons
+GSTIN: 07OJHTK3055I1Z2
+Item | Qty | Rate
+Eos Sint | 3 | 3600
+Quas Et | 8 | 480
+Id Libero | 7 | 4800
+Taxable Value: 48,240.00
+CGST: 2,894.40 | SGST: 2,894.40 | IGST: 0.00
+TOTAL: 54,028.80

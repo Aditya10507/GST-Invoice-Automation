@@ -1,0 +1,10 @@
+TAX INVOICE: INV-9134
+Date: 09-05-2026
+Vendor: Karan-Uppal
+GSTIN: 19HHRLB4214G1ZN
+Item | Qty | Rate
+Reprehenderit Cupiditate | 1 | 4800
+Culpa Voluptatibus | 8 | 1250
+Taxable Value: 14,800.00
+CGST: 1,332.00 | SGST: 1,332.00 | IGST: 0.00
+TOTAL: 17,464.00

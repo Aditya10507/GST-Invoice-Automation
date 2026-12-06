@@ -1,0 +1,10 @@
+TAX INVOICE: INV-2711
+Date: 05-07-2026
+Vendor: Pall Inc
+GSTIN: 29YKAXD8232L1ZV
+Item | Qty | Rate
+Assumenda Ut | 3 | 4800
+Praesentium Doloremque | 1 | 960
+Taxable Value: 15,360.00
+CGST: 384.00 | SGST: 384.00 | IGST: 0.00
+TOTAL: 16,128.00

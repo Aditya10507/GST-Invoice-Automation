@@ -1,0 +1,10 @@
+TAX INVOICE: INV-4169
+Date: 27-06-2026
+Vendor: Bhandari, Grover and Dani
+GSTIN: 24JPMSC8016I1ZX
+Item | Qty | Rate
+Adipisci Quod | 2 | 960
+Adipisci Illum | 4 | 1250
+Taxable Value: 6,920.00
+CGST: 0.00 | SGST: 0.00 | IGST: 346.00
+TOTAL: 7,640.00

@@ -1,0 +1,9 @@
+TAX INVOICE: INV-2127
+Date: 22-09-2026
+Vendor: Jhaveri Inc
+GSTIN: 19VCBYE8650O1ZX
+Item | Qty | Rate
+Books | 3 | 250
+Taxable Value: 750.00
+CGST: 0.00 | SGST: 0.00 | IGST: 0.00
+TOTAL: 750.00

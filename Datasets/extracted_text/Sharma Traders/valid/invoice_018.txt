@@ -1,0 +1,11 @@
+TAX INVOICE: INV-8567
+Date: 30-05-2026
+Vendor: Bhandari-Viswanathan
+GSTIN: 09HBDYC2290M1Z4
+Item | Qty | Rate
+Sequi Pariatur | 9 | 2400
+Cumque Quam | 8 | 1250
+Unde Repellendus | 1 | 150
+Taxable Value: 31,750.00
+CGST: 0.00 | SGST: 0.00 | IGST: 3,810.00
+TOTAL: 35,560.00

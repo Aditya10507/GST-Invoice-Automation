@@ -1,0 +1,11 @@
+TAX INVOICE: INV-5238
+Date: 14-05-2026
+Vendor: Chahal, Bhattacharyya and Pathak
+GSTIN: 24QWOTJ2507M1ZW
+Item | Qty | Rate
+Qui Suscipit | 10 | 150
+Quidem Perspiciatis | 2 | 1250
+Nihil Eos | 6 | 960
+Taxable Value: 9,760.00
+CGST: 585.60 | SGST: 585.60 | IGST: 0.00
+TOTAL: 10,931.20

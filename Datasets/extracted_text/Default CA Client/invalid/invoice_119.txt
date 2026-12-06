@@ -1,0 +1,9 @@
+TAX INVOICE: INV-8213
+Date: 08-07-2026
+Vendor: Venkatesh-Tank
+GSTIN: 07MDYRO5275H1Z1
+Item | Qty | Rate
+Perferendis Dolor | 2 | 960
+Taxable Value: 1,920.00
+CGST: 172.80 | SGST: 172.80 | IGST: 0.00
+TOTAL: 2,569.60

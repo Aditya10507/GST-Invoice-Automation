@@ -1,0 +1,4324 @@
+{
+  "seed": 20261206,
+  "clients": [
+    "Sharma Traders",
+    "Default CA Client"
+  ],
+  "categories": {
+    "valid": "Passes every validation rule.",
+    "invalid": "Fails exactly the rules listed under expected_validation.",
+    "edge_cases": "Financial year boundaries, big amounts, other layouts, empty PDF.",
+    "malformed": "Rejected at upload or marked failed while processing."
+  },
+  "rule_names": {
+    "gstin_format": "GSTIN length or checksum is wrong.",
+    "tax_split": "IGST and CGST/SGST appear together.",
+    "cgst_sgst_mismatch": "CGST and SGST differ by more than 5 paise.",
+    "math_total": "Total is not taxable value plus taxes.",
+    "duplicate": "Same invoice number and date for the same client.",
+    "extraction_incomplete": "No taxable value or tax could be read."
+  },
+  "file_count": 156,
+  "files": [
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_001.jpg",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_001.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5017",
+        "date": "15-07-2026",
+        "vendor_name": "Nadkarni, Pall and Rama",
+        "gstin": "07OUJBO9188U1Z4",
+        "taxable_value": 12000,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1440.0,
+        "total": 13440.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_002.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_002.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2245",
+        "date": "29-09-2026",
+        "vendor_name": "Nagi-Doshi",
+        "gstin": "27EMVUL9609A1Z7",
+        "taxable_value": 28770,
+        "cgst": 719.25,
+        "sgst": 719.25,
+        "igst": 0.0,
+        "total": 30208.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_003.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_003.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9419",
+        "date": "30-07-2026",
+        "vendor_name": "Jayaraman-Jani",
+        "gstin": "24JWXUQ2188G1ZH",
+        "taxable_value": 1920,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 345.6,
+        "total": 2265.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_004.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_004.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7216",
+        "date": "16-08-2026",
+        "vendor_name": "Agarwal, Srivastava and Bajaj",
+        "gstin": "19AAESA1880Y1Z3",
+        "taxable_value": 26475,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 3177.0,
+        "total": 29652.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_005.jpg",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_005.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2634",
+        "date": "11-06-2026",
+        "vendor_name": "Loke, Varma and Varkey",
+        "gstin": "29DXBEV1843D1Z5",
+        "taxable_value": 9600,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1152.0,
+        "total": 10752.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_006.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_006.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6531",
+        "date": "21-10-2026",
+        "vendor_name": "Bora, Hegde and Sood",
+        "gstin": "36DFPHL9951G1Z3",
+        "taxable_value": 18480,
+        "cgst": 1108.8,
+        "sgst": 1108.8,
+        "igst": 0.0,
+        "total": 20697.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_007.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_007.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9472",
+        "date": "16-05-2026",
+        "vendor_name": "Chawla-Misra",
+        "gstin": "19DBSGM9748X1ZB",
+        "taxable_value": 57600,
+        "cgst": 5184.0,
+        "sgst": 5184.0,
+        "igst": 0.0,
+        "total": 67968.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_008.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_008.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1017",
+        "date": "12-04-2026",
+        "vendor_name": "Bal Inc",
+        "gstin": "29LKJRR9240K1ZK",
+        "taxable_value": 92250,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 11070.0,
+        "total": 103320.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_009.jpg",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_009.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3522",
+        "date": "09-05-2026",
+        "vendor_name": "Contractor-Bhalla",
+        "gstin": "33BQQUR8875Y1ZJ",
+        "taxable_value": 108000,
+        "cgst": 9720.0,
+        "sgst": 9720.0,
+        "igst": 0.0,
+        "total": 127440.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_010.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_010.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2240",
+        "date": "21-04-2026",
+        "vendor_name": "Dewan Inc",
+        "gstin": "09JHEFI3604T1ZK",
+        "taxable_value": 550,
+        "cgst": 33.0,
+        "sgst": 33.0,
+        "igst": 0.0,
+        "total": 616.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_011.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_011.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8961",
+        "date": "26-05-2026",
+        "vendor_name": "Khosla-Ramakrishnan",
+        "gstin": "36SDJQH8574A1ZT",
+        "taxable_value": 5280,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 264.0,
+        "total": 5544.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_012.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_012.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6832",
+        "date": "07-10-2026",
+        "vendor_name": "Gour Group",
+        "gstin": "27JUEXT9448C1Z4",
+        "taxable_value": 1200,
+        "cgst": 108.0,
+        "sgst": 108.0,
+        "igst": 0.0,
+        "total": 1416.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_013.jpg",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_013.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2611",
+        "date": "25-09-2026",
+        "vendor_name": "Sandhu-Samra",
+        "gstin": "27HZQYG2271K1ZI",
+        "taxable_value": 16600,
+        "cgst": 1494.0,
+        "sgst": 1494.0,
+        "igst": 0.0,
+        "total": 19588.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_014.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_014.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2587",
+        "date": "25-05-2026",
+        "vendor_name": "Bhat PLC",
+        "gstin": "07CVIRG9456H1Z7",
+        "taxable_value": 5850,
+        "cgst": 526.5,
+        "sgst": 526.5,
+        "igst": 0.0,
+        "total": 6903.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_015.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_015.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3668",
+        "date": "02-09-2026",
+        "vendor_name": "Venkataraman Group",
+        "gstin": "07ZBQDY4608C1ZM",
+        "taxable_value": 19200,
+        "cgst": 480.0,
+        "sgst": 480.0,
+        "igst": 0.0,
+        "total": 20160.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_016.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_016.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3065",
+        "date": "22-08-2026",
+        "vendor_name": "Nadkarni LLC",
+        "gstin": "09MHIXU3603J1ZC",
+        "taxable_value": 64800,
+        "cgst": 1620.0,
+        "sgst": 1620.0,
+        "igst": 0.0,
+        "total": 68040.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_017.jpg",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_017.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4240",
+        "date": "25-10-2026",
+        "vendor_name": "Parmer, Sridhar and Sarna",
+        "gstin": "07UHPVX3430O1ZI",
+        "taxable_value": 9055,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1629.9,
+        "total": 10684.9
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_018.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_018.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8567",
+        "date": "30-05-2026",
+        "vendor_name": "Bhandari-Viswanathan",
+        "gstin": "09HBDYC2290M1Z4",
+        "taxable_value": 31750,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 3810.0,
+        "total": 35560.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_019.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_019.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5238",
+        "date": "14-05-2026",
+        "vendor_name": "Chahal, Bhattacharyya and Pathak",
+        "gstin": "24QWOTJ2507M1ZW",
+        "taxable_value": 9760,
+        "cgst": 585.6,
+        "sgst": 585.6,
+        "igst": 0.0,
+        "total": 10931.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_020.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_020.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2395",
+        "date": "15-05-2026",
+        "vendor_name": "Konda-Deshmukh",
+        "gstin": "07KMLCD3596D1ZJ",
+        "taxable_value": 300,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 36.0,
+        "total": 336.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_021.jpg",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_021.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2538",
+        "date": "26-11-2026",
+        "vendor_name": "Nanda Ltd",
+        "gstin": "29WTZBU3955E1ZQ",
+        "taxable_value": 11520,
+        "cgst": 1036.8,
+        "sgst": 1036.8,
+        "igst": 0.0,
+        "total": 13593.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_022.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_022.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7059",
+        "date": "08-05-2026",
+        "vendor_name": "Munshi, Tara and Handa",
+        "gstin": "09SJVEQ2615U1ZK",
+        "taxable_value": 2880,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 345.6,
+        "total": 3225.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_023.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_023.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4550",
+        "date": "23-07-2026",
+        "vendor_name": "Khurana, Shere and Balakrishnan",
+        "gstin": "36VHGPH4801A1Z1",
+        "taxable_value": 5760,
+        "cgst": 345.6,
+        "sgst": 345.6,
+        "igst": 0.0,
+        "total": 6451.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_024.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_024.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9228",
+        "date": "11-10-2026",
+        "vendor_name": "Bhakta, Ganguly and Parekh",
+        "gstin": "27NXNIA9557Y1Z5",
+        "taxable_value": 43200,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 2160.0,
+        "total": 45360.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_025.jpg",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_025.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8441",
+        "date": "11-11-2026",
+        "vendor_name": "Varty, Bhatti and Mahajan",
+        "gstin": "27MYPNG3669G1Z2",
+        "taxable_value": 76800,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 13824.0,
+        "total": 90624.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_026.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_026.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7911",
+        "date": "17-05-2026",
+        "vendor_name": "Nazareth Ltd",
+        "gstin": "36VJVSH5652O1ZK",
+        "taxable_value": 32400,
+        "cgst": 810.0,
+        "sgst": 810.0,
+        "igst": 0.0,
+        "total": 34020.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_027.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_027.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9134",
+        "date": "09-05-2026",
+        "vendor_name": "Karan-Uppal",
+        "gstin": "19HHRLB4214G1ZN",
+        "taxable_value": 14800,
+        "cgst": 1332.0,
+        "sgst": 1332.0,
+        "igst": 0.0,
+        "total": 17464.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_028.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_028.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1982",
+        "date": "01-08-2026",
+        "vendor_name": "Bansal-Bhatti",
+        "gstin": "07ZWEJO1336Z1ZQ",
+        "taxable_value": 7580,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 909.6,
+        "total": 8489.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_029.jpg",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_029.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3893",
+        "date": "23-04-2026",
+        "vendor_name": "Mahal PLC",
+        "gstin": "33MZMZB4484X1Z1",
+        "taxable_value": 27950,
+        "cgst": 2515.5,
+        "sgst": 2515.5,
+        "igst": 0.0,
+        "total": 32981.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/valid/invoice_030.pdf",
+      "client": "Sharma Traders",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/valid/invoice_030.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6837",
+        "date": "05-07-2026",
+        "vendor_name": "Acharya and Sons",
+        "gstin": "07OJHTK3055I1Z2",
+        "taxable_value": 48240,
+        "cgst": 2894.4,
+        "sgst": 2894.4,
+        "igst": 0.0,
+        "total": 54028.8
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_031.jpg",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_031.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7508",
+        "date": "20-06-2026",
+        "vendor_name": "Gaba Ltd",
+        "gstin": "27NZGBM8828O1Z6",
+        "taxable_value": 32400,
+        "cgst": 1944.0,
+        "sgst": 1944.0,
+        "igst": 0.0,
+        "total": 36288.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_032.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_032.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1536",
+        "date": "03-11-2026",
+        "vendor_name": "Basak PLC",
+        "gstin": "19LAQQC1161I1ZL",
+        "taxable_value": 5010,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 901.8,
+        "total": 5911.8
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_033.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_033.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7194",
+        "date": "10-06-2026",
+        "vendor_name": "Narain-Sachar",
+        "gstin": "07YIRYW5221Y1ZV",
+        "taxable_value": 4800,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 240.0,
+        "total": 5040.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_034.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_034.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1636",
+        "date": "19-06-2026",
+        "vendor_name": "Date PLC",
+        "gstin": "07LCKKO9797A1ZQ",
+        "taxable_value": 5250,
+        "cgst": 131.25,
+        "sgst": 131.25,
+        "igst": 0.0,
+        "total": 5512.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_035.jpg",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_035.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3489",
+        "date": "04-07-2026",
+        "vendor_name": "Dutt-Mitter",
+        "gstin": "19WFJBX8893D1ZU",
+        "taxable_value": 1650,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 198.0,
+        "total": 1848.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_036.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_036.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4942",
+        "date": "27-11-2026",
+        "vendor_name": "De, Kulkarni and Wali",
+        "gstin": "24OFGQJ6769N1ZH",
+        "taxable_value": 1500,
+        "cgst": 135.0,
+        "sgst": 135.0,
+        "igst": 0.0,
+        "total": 1770.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_037.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_037.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8857",
+        "date": "03-06-2026",
+        "vendor_name": "Rana, Hora and Bhardwaj",
+        "gstin": "09LPFUJ1752U1ZN",
+        "taxable_value": 10800,
+        "cgst": 972.0,
+        "sgst": 972.0,
+        "igst": 0.0,
+        "total": 12744.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_038.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_038.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9750",
+        "date": "05-10-2026",
+        "vendor_name": "Divan, Sawhney and Puri",
+        "gstin": "09ENNYR5816P1ZY",
+        "taxable_value": 2880,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 144.0,
+        "total": 3024.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_039.jpg",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_039.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7157",
+        "date": "05-10-2026",
+        "vendor_name": "Banik-Bhatia",
+        "gstin": "36JFOGS2852V1Z8",
+        "taxable_value": 10350,
+        "cgst": 258.75,
+        "sgst": 258.75,
+        "igst": 0.0,
+        "total": 10867.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_040.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_040.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4547",
+        "date": "16-11-2026",
+        "vendor_name": "Shenoy, Bose and Kara",
+        "gstin": "09DEYDB5174R1ZE",
+        "taxable_value": 9240,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1663.2,
+        "total": 10903.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_041.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_041.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8389",
+        "date": "01-05-2026",
+        "vendor_name": "Munshi-Acharya",
+        "gstin": "24OSCYD2026D1ZI",
+        "taxable_value": 37100,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1855.0,
+        "total": 38955.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_042.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_042.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5888",
+        "date": "10-09-2026",
+        "vendor_name": "Kari-Venkataraman",
+        "gstin": "36IYZJS4772Z1ZW",
+        "taxable_value": 9470,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1704.6,
+        "total": 11174.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_043.jpg",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_043.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5104",
+        "date": "29-11-2026",
+        "vendor_name": "Chanda-Raj",
+        "gstin": "36BCKKX8382E1Z3",
+        "taxable_value": 48000,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 2400.0,
+        "total": 50400.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_044.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_044.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8361",
+        "date": "23-08-2026",
+        "vendor_name": "Chada-Amble",
+        "gstin": "33PLRBL2605E1ZQ",
+        "taxable_value": 10850,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 542.5,
+        "total": 11392.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_045.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_045.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4728",
+        "date": "12-08-2026",
+        "vendor_name": "D'Alia and Sons",
+        "gstin": "24PQLBX5249B1Z6",
+        "taxable_value": 8640,
+        "cgst": 518.4,
+        "sgst": 518.4,
+        "igst": 0.0,
+        "total": 9676.8
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_046.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_046.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8396",
+        "date": "06-07-2026",
+        "vendor_name": "Nath, Jain and Bahl",
+        "gstin": "07JRRDE3435H1Z7",
+        "taxable_value": 20650,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 2478.0,
+        "total": 23128.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_047.jpg",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_047.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5069",
+        "date": "07-05-2026",
+        "vendor_name": "Bansal-Gole",
+        "gstin": "33ENVCV7174G1ZF",
+        "taxable_value": 9875,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1185.0,
+        "total": 11060.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_048.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_048.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7404",
+        "date": "01-12-2026",
+        "vendor_name": "Tank, Pandey and Pingle",
+        "gstin": "36KOOWK4921I1ZB",
+        "taxable_value": 19350,
+        "cgst": 1161.0,
+        "sgst": 1161.0,
+        "igst": 0.0,
+        "total": 21672.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_049.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_049.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7838",
+        "date": "27-07-2026",
+        "vendor_name": "Deshpande, Vig and Chaudhari",
+        "gstin": "36YKOUT3345O1Z4",
+        "taxable_value": 4320,
+        "cgst": 259.2,
+        "sgst": 259.2,
+        "igst": 0.0,
+        "total": 4838.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_050.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_050.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2619",
+        "date": "13-04-2026",
+        "vendor_name": "Kata Group",
+        "gstin": "24LKPJV4576R1ZQ",
+        "taxable_value": 39300,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1965.0,
+        "total": 41265.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_051.jpg",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_051.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5001",
+        "date": "25-06-2026",
+        "vendor_name": "Tata and Sons",
+        "gstin": "33JSLAY6426J1Z9",
+        "taxable_value": 1250,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 225.0,
+        "total": 1475.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_052.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_052.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9016",
+        "date": "04-11-2026",
+        "vendor_name": "Srinivas, Mangat and Jhaveri",
+        "gstin": "07OPZUE8331Q1ZY",
+        "taxable_value": 39775,
+        "cgst": 994.38,
+        "sgst": 994.38,
+        "igst": 0.0,
+        "total": 41763.76
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_053.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_053.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8832",
+        "date": "14-09-2026",
+        "vendor_name": "Aggarwal-Vig",
+        "gstin": "09IBUIL3710C1Z9",
+        "taxable_value": 19200,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 960.0,
+        "total": 20160.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_054.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_054.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5507",
+        "date": "09-10-2026",
+        "vendor_name": "Golla-Tata",
+        "gstin": "09TLDFI9215D1ZD",
+        "taxable_value": 4800,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 576.0,
+        "total": 5376.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_055.jpg",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_055.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1330",
+        "date": "24-09-2026",
+        "vendor_name": "Rajan-Sura",
+        "gstin": "24FGPOL6440H1ZA",
+        "taxable_value": 15840,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 792.0,
+        "total": 16632.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_056.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_056.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7550",
+        "date": "29-07-2026",
+        "vendor_name": "Grover-Munshi",
+        "gstin": "36MCDQE5795F1ZE",
+        "taxable_value": 41300,
+        "cgst": 2478.0,
+        "sgst": 2478.0,
+        "igst": 0.0,
+        "total": 46256.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_057.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_057.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6980",
+        "date": "07-09-2026",
+        "vendor_name": "Chanda PLC",
+        "gstin": "07TBOZE1336R1ZF",
+        "taxable_value": 48000,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 5760.0,
+        "total": 53760.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_058.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_058.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3329",
+        "date": "11-10-2026",
+        "vendor_name": "Mandal, Kant and Mander",
+        "gstin": "09HGEQT5512E1ZA",
+        "taxable_value": 480,
+        "cgst": 43.2,
+        "sgst": 43.2,
+        "igst": 0.0,
+        "total": 566.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_059.jpg",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_intra",
+      "file_type": "jpg",
+      "extraction_path": "ocr",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_059.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5540",
+        "date": "16-04-2026",
+        "vendor_name": "Sidhu-Malhotra",
+        "gstin": "33TDHXN2847D1Z9",
+        "taxable_value": 900,
+        "cgst": 54.0,
+        "sgst": 54.0,
+        "igst": 0.0,
+        "total": 1008.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/valid/invoice_060.pdf",
+      "client": "Default CA Client",
+      "category": "valid",
+      "scenario": "valid_inter",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/valid/invoice_060.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2711",
+        "date": "05-07-2026",
+        "vendor_name": "Pall Inc",
+        "gstin": "29YKAXD8232L1ZV",
+        "taxable_value": 15360,
+        "cgst": 384.0,
+        "sgst": 384.0,
+        "igst": 0.0,
+        "total": 16128.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": ""
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_061.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_061.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4811",
+        "date": "17-06-2026",
+        "vendor_name": "Bir, Mukhopadhyay and Sem",
+        "gstin": "24QRSWO3578O1ZX",
+        "taxable_value": 26750,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 4815.0,
+        "total": 31565.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_062.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_062.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1239",
+        "date": "24-04-2026",
+        "vendor_name": "Deep LLC",
+        "gstin": "36MCCYI5918Y1ZX",
+        "taxable_value": 8550,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 427.5,
+        "total": 8977.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_063.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_063.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9596",
+        "date": "28-09-2026",
+        "vendor_name": "Chatterjee-Goda",
+        "gstin": "09XJATC6697Z1ZX",
+        "taxable_value": 7800,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 936.0,
+        "total": 8736.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_064.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_064.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2512",
+        "date": "29-08-2026",
+        "vendor_name": "Bhandari-Kala",
+        "gstin": "29QXWNM4099W1ZX",
+        "taxable_value": 3750,
+        "cgst": 225.0,
+        "sgst": 225.0,
+        "igst": 0.0,
+        "total": 4200.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_065.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_065.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9000",
+        "date": "21-05-2026",
+        "vendor_name": "Sule-Goel",
+        "gstin": "27JDAMI5834J1ZX",
+        "taxable_value": 13350,
+        "cgst": 801.0,
+        "sgst": 801.0,
+        "igst": 0.0,
+        "total": 14952.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_066.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_066.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7482",
+        "date": "21-09-2026",
+        "vendor_name": "Madan PLC",
+        "gstin": "29XZUXK6271I1ZX",
+        "taxable_value": 8750,
+        "cgst": 787.5,
+        "sgst": 787.5,
+        "igst": 0.0,
+        "total": 10325.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_067.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_067.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9882",
+        "date": "06-04-2026",
+        "vendor_name": "Muni-Kothari",
+        "gstin": "29UOBYG2894Z1ZX",
+        "taxable_value": 1440,
+        "cgst": 86.4,
+        "sgst": 86.4,
+        "igst": 0.0,
+        "total": 1612.8
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_068.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_068.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4955",
+        "date": "19-05-2026",
+        "vendor_name": "Narasimhan-Salvi",
+        "gstin": "09HZEDG7963M1ZX",
+        "taxable_value": 25200,
+        "cgst": 1512.0,
+        "sgst": 1512.0,
+        "igst": 0.0,
+        "total": 28224.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_069.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_069.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6782",
+        "date": "17-08-2026",
+        "vendor_name": "Lad-Sarin",
+        "gstin": "33YNNBF1450M1ZS",
+        "taxable_value": 34320,
+        "cgst": 3088.8,
+        "sgst": 3088.8,
+        "igst": 6177.6,
+        "total": 46675.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_070.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_070.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1334",
+        "date": "05-09-2026",
+        "vendor_name": "Sridhar, Shetty and Vasa",
+        "gstin": "27SLTFE3997C1Z6",
+        "taxable_value": 48000,
+        "cgst": 4320.0,
+        "sgst": 4320.0,
+        "igst": 8640.0,
+        "total": 65280.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_071.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_071.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6415",
+        "date": "17-04-2026",
+        "vendor_name": "Gera-Mani",
+        "gstin": "07CUNOF3857R1ZP",
+        "taxable_value": 4390,
+        "cgst": 395.1,
+        "sgst": 395.1,
+        "igst": 790.2,
+        "total": 5970.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_072.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_072.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6930",
+        "date": "19-10-2026",
+        "vendor_name": "Chana, Anne and Luthra",
+        "gstin": "07MXLTM5979K1ZK",
+        "taxable_value": 10570,
+        "cgst": 951.3,
+        "sgst": 951.3,
+        "igst": 1902.6,
+        "total": 14375.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_073.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_073.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9295",
+        "date": "30-07-2026",
+        "vendor_name": "Radhakrishnan PLC",
+        "gstin": "36LRPRI5896C1Z3",
+        "taxable_value": 39150,
+        "cgst": 3523.5,
+        "sgst": 3523.5,
+        "igst": 7047.0,
+        "total": 53244.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_074.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_074.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7212",
+        "date": "29-10-2026",
+        "vendor_name": "Kurian, Prashad and Badami",
+        "gstin": "36WJPWS9812E1ZA",
+        "taxable_value": 1500,
+        "cgst": 135.0,
+        "sgst": 452.0,
+        "igst": 0.0,
+        "total": 2087.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_075.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_075.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3325",
+        "date": "26-05-2026",
+        "vendor_name": "Bhardwaj PLC",
+        "gstin": "27UBBRR9937A1ZC",
+        "taxable_value": 40900,
+        "cgst": 3681.0,
+        "sgst": 3835.0,
+        "igst": 0.0,
+        "total": 48416.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_076.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_076.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6649",
+        "date": "16-04-2026",
+        "vendor_name": "Atwal, Prabhakar and Chada",
+        "gstin": "19DLZIO1419B1ZI",
+        "taxable_value": 60480,
+        "cgst": 5443.2,
+        "sgst": 5758.2,
+        "igst": 0.0,
+        "total": 71681.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_077.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_077.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1658",
+        "date": "24-10-2026",
+        "vendor_name": "Mutti Inc",
+        "gstin": "33SMWAB3364K1ZP",
+        "taxable_value": 8880,
+        "cgst": 799.2,
+        "sgst": 1096.2,
+        "igst": 0.0,
+        "total": 10775.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_078.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_078.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8089",
+        "date": "09-06-2026",
+        "vendor_name": "Bandi-Subramaniam",
+        "gstin": "27MBSYZ2465F1ZK",
+        "taxable_value": 7500,
+        "cgst": 675.0,
+        "sgst": 792.0,
+        "igst": 0.0,
+        "total": 8967.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_079.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_079.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7465",
+        "date": "18-05-2026",
+        "vendor_name": "Bala and Sons",
+        "gstin": "07JJTKI3601J1Z1",
+        "taxable_value": 960,
+        "cgst": 86.4,
+        "sgst": 86.4,
+        "igst": 0.0,
+        "total": 1210.8
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_080.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_080.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2638",
+        "date": "16-06-2026",
+        "vendor_name": "Mangat, Pandey and Sandal",
+        "gstin": "27MCMUG5488M1ZJ",
+        "taxable_value": 2250,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 112.5,
+        "total": 2443.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_081.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_081.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4020",
+        "date": "13-05-2026",
+        "vendor_name": "Srinivasan, Borra and Pillay",
+        "gstin": "36TDJAK3657V1ZF",
+        "taxable_value": 16200,
+        "cgst": 972.0,
+        "sgst": 972.0,
+        "igst": 0.0,
+        "total": 18525.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_082.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_082.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9456",
+        "date": "27-07-2026",
+        "vendor_name": "Gala Inc",
+        "gstin": "29GIRDX6391U1Z2",
+        "taxable_value": 19200,
+        "cgst": 1152.0,
+        "sgst": 1152.0,
+        "igst": 0.0,
+        "total": 21584.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_083.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_083.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9433",
+        "date": "17-05-2026",
+        "vendor_name": "Sagar Group",
+        "gstin": "24UFXPD5984M1ZQ",
+        "taxable_value": 39050,
+        "cgst": 3514.5,
+        "sgst": 3514.5,
+        "igst": 0.0,
+        "total": 46578.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_084.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_084.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5496",
+        "date": "08-10-2026",
+        "vendor_name": "Sachar LLC",
+        "gstin": "29THEXE3403H1Z4",
+        "taxable_value": 4320,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 518.4,
+        "total": 5129.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_085.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_085.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6825",
+        "date": "12-04-2026",
+        "vendor_name": "Kapoor, Desai and Chand",
+        "gstin": "33PEOUD5817F1ZN",
+        "taxable_value": 1250,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 62.5,
+        "total": 1640.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_086.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_086.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8618",
+        "date": "24-06-2026",
+        "vendor_name": "Chowdhury, Ravel and Zacharia",
+        "gstin": "07XKNBE4633R1ZL",
+        "taxable_value": 49675,
+        "cgst": 2980.5,
+        "sgst": 2980.5,
+        "igst": 0.0,
+        "total": 56136.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_087.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_087.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7807",
+        "date": "14-06-2026",
+        "vendor_name": "Balakrishnan, Sur and Kalita",
+        "gstin": "27ZTNJD2005H1ZX",
+        "taxable_value": 1100,
+        "cgst": 99.0,
+        "sgst": 99.0,
+        "igst": 0.0,
+        "total": 2162.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_088.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_088.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4595",
+        "date": "08-07-2026",
+        "vendor_name": "Choudhary, Mody and Ratta",
+        "gstin": "27TZGWA8766U1ZX",
+        "taxable_value": 9270,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1668.6,
+        "total": 11748.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_089.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_089.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1092",
+        "date": "14-11-2026",
+        "vendor_name": "Kanda-Shroff",
+        "gstin": "07JLWOJ4615D1ZX",
+        "taxable_value": 36000,
+        "cgst": 3240.0,
+        "sgst": 3240.0,
+        "igst": 0.0,
+        "total": 43284.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_090.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_090.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5938",
+        "date": "25-08-2026",
+        "vendor_name": "Mitra, Jhaveri and Krish",
+        "gstin": "09JQCZV3818I1ZX",
+        "taxable_value": 5250,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 945.0,
+        "total": 6945.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_091.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_091.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9089",
+        "date": "03-05-2026",
+        "vendor_name": "Misra-Sibal",
+        "gstin": "27DNOUB1348H1ZX",
+        "taxable_value": 10125,
+        "cgst": 911.25,
+        "sgst": 911.25,
+        "igst": 0.0,
+        "total": 12758.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_092.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "duplicate",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_092.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6531",
+        "date": "21-10-2026",
+        "vendor_name": "Seshadri Group",
+        "gstin": "19IZRRM6720N1ZZ",
+        "taxable_value": 24000,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 2880.0,
+        "total": 26880.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "duplicate"
+        ]
+      },
+      "note": "Same number and date as INV-6531 (21-10-2026) for this client."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_093.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "duplicate",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_093.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1017",
+        "date": "12-04-2026",
+        "vendor_name": "Seshadri, Devi and Buch",
+        "gstin": "27RWBWR9746D1ZU",
+        "taxable_value": 42300,
+        "cgst": 1057.5,
+        "sgst": 1057.5,
+        "igst": 0.0,
+        "total": 44415.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "duplicate"
+        ]
+      },
+      "note": "Same number and date as INV-1017 (12-04-2026) for this client."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_094.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "duplicate",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_094.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1017",
+        "date": "12-04-2026",
+        "vendor_name": "Narayan-Thakur",
+        "gstin": "36QWAVA5618W1ZI",
+        "taxable_value": 12000,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1440.0,
+        "total": 13440.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "duplicate"
+        ]
+      },
+      "note": "Same number and date as INV-1017 (12-04-2026) for this client."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/invalid/invoice_095.pdf",
+      "client": "Sharma Traders",
+      "category": "invalid",
+      "scenario": "duplicate",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/invalid/invoice_095.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3668",
+        "date": "02-09-2026",
+        "vendor_name": "Ravi-Swamy",
+        "gstin": "07TETDQ4158M1Z0",
+        "taxable_value": 7500,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 375.0,
+        "total": 7875.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "duplicate"
+        ]
+      },
+      "note": "Same number and date as INV-3668 (02-09-2026) for this client."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_096.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_096.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2237",
+        "date": "24-04-2026",
+        "vendor_name": "Chaudhari-Deol",
+        "gstin": "36MHZEW9217W1ZX",
+        "taxable_value": 43200,
+        "cgst": 1080.0,
+        "sgst": 1080.0,
+        "igst": 0.0,
+        "total": 45360.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_097.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_097.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7468",
+        "date": "08-08-2026",
+        "vendor_name": "Handa Group",
+        "gstin": "24YHJOJ8625W1ZX",
+        "taxable_value": 17425,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 3136.5,
+        "total": 20561.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_098.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_098.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8072",
+        "date": "14-04-2026",
+        "vendor_name": "Sibal-Kapur",
+        "gstin": "19LRXGY8589U1ZX",
+        "taxable_value": 4590,
+        "cgst": 413.1,
+        "sgst": 413.1,
+        "igst": 0.0,
+        "total": 5416.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_099.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_099.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9781",
+        "date": "16-09-2026",
+        "vendor_name": "Modi-Prabhu",
+        "gstin": "27KWLIH1557E1ZX",
+        "taxable_value": 6720,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 806.4,
+        "total": 7526.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_100.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_100.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6926",
+        "date": "13-04-2026",
+        "vendor_name": "Chandran-Deep",
+        "gstin": "33UBPFM2820U1ZX",
+        "taxable_value": 6250,
+        "cgst": 375.0,
+        "sgst": 375.0,
+        "igst": 0.0,
+        "total": 7000.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_101.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_101.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6899",
+        "date": "20-09-2026",
+        "vendor_name": "Aurora, Chawla and Jani",
+        "gstin": "33LDWMA7838M1ZX",
+        "taxable_value": 18720,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 2246.4,
+        "total": 20966.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_102.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_102.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2069",
+        "date": "06-07-2026",
+        "vendor_name": "Devan-Rout",
+        "gstin": "27JQTUF1751W1ZX",
+        "taxable_value": 13440,
+        "cgst": 336.0,
+        "sgst": 336.0,
+        "igst": 0.0,
+        "total": 14112.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_103.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "invalid_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_103.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3218",
+        "date": "10-10-2026",
+        "vendor_name": "Walia, Ahuja and Divan",
+        "gstin": "36LUHZW6457N1ZX",
+        "taxable_value": 31240,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 5623.2,
+        "total": 36863.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "Last GSTIN character replaced, so the checksum is wrong."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_104.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_104.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3111",
+        "date": "25-07-2026",
+        "vendor_name": "Sha-Nagi",
+        "gstin": "33CVUOW8359F1ZN",
+        "taxable_value": 22050,
+        "cgst": 1984.5,
+        "sgst": 1984.5,
+        "igst": 3969.0,
+        "total": 29988.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_105.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_105.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7610",
+        "date": "11-08-2026",
+        "vendor_name": "Luthra and Sons",
+        "gstin": "09DBNUR3214I1Z5",
+        "taxable_value": 1925,
+        "cgst": 173.25,
+        "sgst": 173.25,
+        "igst": 346.5,
+        "total": 2618.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_106.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_106.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-1586",
+        "date": "20-10-2026",
+        "vendor_name": "Comar LLC",
+        "gstin": "24DTVWH9546K1Z5",
+        "taxable_value": 36000,
+        "cgst": 3240.0,
+        "sgst": 3240.0,
+        "igst": 6480.0,
+        "total": 48960.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_107.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_107.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6561",
+        "date": "04-08-2026",
+        "vendor_name": "Dhar-Sastry",
+        "gstin": "33KGNLN3639S1Z9",
+        "taxable_value": 3840,
+        "cgst": 345.6,
+        "sgst": 345.6,
+        "igst": 691.2,
+        "total": 5222.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_108.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "tax_split_both",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_108.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2736",
+        "date": "29-09-2026",
+        "vendor_name": "Kapoor-Narain",
+        "gstin": "33HLDLB5482I1Z3",
+        "taxable_value": 10800,
+        "cgst": 972.0,
+        "sgst": 972.0,
+        "igst": 1944.0,
+        "total": 14688.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "tax_split"
+        ]
+      },
+      "note": "Invoice carries IGST together with CGST/SGST."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_109.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_109.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8148",
+        "date": "16-05-2026",
+        "vendor_name": "Kale LLC",
+        "gstin": "27UVKUM4880C1ZV",
+        "taxable_value": 24000,
+        "cgst": 2160.0,
+        "sgst": 2256.0,
+        "igst": 0.0,
+        "total": 28416.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_110.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_110.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4657",
+        "date": "24-06-2026",
+        "vendor_name": "Yogi, Kapoor and Bains",
+        "gstin": "07SHOGV8970W1ZG",
+        "taxable_value": 40800,
+        "cgst": 3672.0,
+        "sgst": 3772.0,
+        "igst": 0.0,
+        "total": 48244.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_111.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_111.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4586",
+        "date": "24-10-2026",
+        "vendor_name": "Sehgal, Konda and Rege",
+        "gstin": "27HZJNN2999M1ZV",
+        "taxable_value": 14850,
+        "cgst": 1336.5,
+        "sgst": 1389.5,
+        "igst": 0.0,
+        "total": 17576.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_112.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_112.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9855",
+        "date": "14-08-2026",
+        "vendor_name": "Narula LLC",
+        "gstin": "36UWHTY5595I1Z0",
+        "taxable_value": 1925,
+        "cgst": 173.25,
+        "sgst": 510.25,
+        "igst": 0.0,
+        "total": 2608.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_113.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "cgst_sgst_mismatch",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_113.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9600",
+        "date": "27-09-2026",
+        "vendor_name": "Bora-Bajaj",
+        "gstin": "27VYRBB1295U1Z3",
+        "taxable_value": 18240,
+        "cgst": 1641.6,
+        "sgst": 2017.6,
+        "igst": 0.0,
+        "total": 21899.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "cgst_sgst_mismatch"
+        ]
+      },
+      "note": "CGST and SGST differ by more than 5 paise."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_114.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_114.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3745",
+        "date": "08-10-2026",
+        "vendor_name": "Barad, Shroff and Suri",
+        "gstin": "24OQXZY8627G1ZK",
+        "taxable_value": 1920,
+        "cgst": 115.2,
+        "sgst": 115.2,
+        "igst": 0.0,
+        "total": 2537.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_115.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_115.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6231",
+        "date": "06-06-2026",
+        "vendor_name": "Sharma, Kumer and Kaur",
+        "gstin": "29HDNLM7539L1ZL",
+        "taxable_value": 37500,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 4500.0,
+        "total": 42068.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_116.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_116.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9901",
+        "date": "24-04-2026",
+        "vendor_name": "Mahal, Padmanabhan and Gandhi",
+        "gstin": "09LWYGH2325D1ZH",
+        "taxable_value": 23040,
+        "cgst": 1382.4,
+        "sgst": 1382.4,
+        "igst": 0.0,
+        "total": 26143.8
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_117.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_117.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7161",
+        "date": "03-09-2026",
+        "vendor_name": "Comar-Pillay",
+        "gstin": "07NMNOF7538P1ZF",
+        "taxable_value": 3600,
+        "cgst": 324.0,
+        "sgst": 324.0,
+        "igst": 0.0,
+        "total": 4349.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_118.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_118.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4669",
+        "date": "12-10-2026",
+        "vendor_name": "Lad LLC",
+        "gstin": "24YZDKA8709P1Z9",
+        "taxable_value": 29850,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 3582.0,
+        "total": 33494.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_119.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_119.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8213",
+        "date": "08-07-2026",
+        "vendor_name": "Venkatesh-Tank",
+        "gstin": "07MDYRO5275H1Z1",
+        "taxable_value": 1920,
+        "cgst": 172.8,
+        "sgst": 172.8,
+        "igst": 0.0,
+        "total": 2569.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_120.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_120.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6143",
+        "date": "08-04-2026",
+        "vendor_name": "Gour and Sons",
+        "gstin": "36KGIOX8089J1Z4",
+        "taxable_value": 28800,
+        "cgst": 1728.0,
+        "sgst": 1728.0,
+        "igst": 0.0,
+        "total": 32587.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_121.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "math_error",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_121.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8091",
+        "date": "20-05-2026",
+        "vendor_name": "Modi, Ratti and Radhakrishnan",
+        "gstin": "07QAPGE6396F1Z4",
+        "taxable_value": 24775,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 4459.5,
+        "total": 29435.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "math_total"
+        ]
+      },
+      "note": "Printed total is not taxable value plus taxes."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_122.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_122.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5787",
+        "date": "13-11-2026",
+        "vendor_name": "Swamy Ltd",
+        "gstin": "24BDOUV5764V1ZX",
+        "taxable_value": 1440,
+        "cgst": 86.4,
+        "sgst": 86.4,
+        "igst": 0.0,
+        "total": 2005.8
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_123.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_123.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5096",
+        "date": "12-10-2026",
+        "vendor_name": "Master and Sons",
+        "gstin": "07FQLUU9324K1ZX",
+        "taxable_value": 51120,
+        "cgst": 4600.8,
+        "sgst": 4600.8,
+        "igst": 0.0,
+        "total": 61100.6
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_124.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_124.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5188",
+        "date": "16-11-2026",
+        "vendor_name": "Mistry-Nadkarni",
+        "gstin": "24ZNSRV9223S1ZX",
+        "taxable_value": 300,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 36.0,
+        "total": 1228.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_125.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_125.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6651",
+        "date": "02-04-2026",
+        "vendor_name": "Barad, Sen and Dave",
+        "gstin": "19WUNDM6705L1ZX",
+        "taxable_value": 14400,
+        "cgst": 1296.0,
+        "sgst": 1296.0,
+        "igst": 0.0,
+        "total": 17451.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_126.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "multiple_errors",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_126.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4169",
+        "date": "27-06-2026",
+        "vendor_name": "Bhandari, Grover and Dani",
+        "gstin": "24JPMSC8016I1ZX",
+        "taxable_value": 6920,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 346.0,
+        "total": 7640.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format",
+          "math_total"
+        ]
+      },
+      "note": "Wrong GSTIN checksum and wrong total in the same file."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_127.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "duplicate",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_127.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4728",
+        "date": "12-08-2026",
+        "vendor_name": "Majumdar, Dixit and Munshi",
+        "gstin": "33ZWXCF7742M1ZH",
+        "taxable_value": 23540,
+        "cgst": 588.5,
+        "sgst": 588.5,
+        "igst": 0.0,
+        "total": 24717.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "duplicate"
+        ]
+      },
+      "note": "Same number and date as INV-4728 (12-08-2026) for this client."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_128.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "duplicate",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_128.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7550",
+        "date": "29-07-2026",
+        "vendor_name": "Tella-Saran",
+        "gstin": "19KRODI1368P1ZM",
+        "taxable_value": 69900,
+        "cgst": 1747.5,
+        "sgst": 1747.5,
+        "igst": 0.0,
+        "total": 73395.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "duplicate"
+        ]
+      },
+      "note": "Same number and date as INV-7550 (29-07-2026) for this client."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_129.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "duplicate",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_129.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5888",
+        "date": "10-09-2026",
+        "vendor_name": "Saha, Chowdhury and Chaudhry",
+        "gstin": "07NCVJP7599X1ZE",
+        "taxable_value": 1250,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 62.5,
+        "total": 1312.5
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "duplicate"
+        ]
+      },
+      "note": "Same number and date as INV-5888 (10-09-2026) for this client."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/invalid/invoice_130.pdf",
+      "client": "Default CA Client",
+      "category": "invalid",
+      "scenario": "duplicate",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/invalid/invoice_130.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8832",
+        "date": "14-09-2026",
+        "vendor_name": "Kadakia Ltd",
+        "gstin": "07KLFVV5268F1ZE",
+        "taxable_value": 56650,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 10197.0,
+        "total": 66847.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "duplicate"
+        ]
+      },
+      "note": "Same number and date as INV-8832 (14-09-2026) for this client."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_131.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "fy_boundary_march",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_131.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6407",
+        "date": "31-03-2026",
+        "vendor_name": "Chawla, Pathak and Nazareth",
+        "gstin": "07JBEXP6530I1ZB",
+        "taxable_value": 3360,
+        "cgst": 84.0,
+        "sgst": 84.0,
+        "igst": 0.0,
+        "total": 3528.0
+      },
+      "expected_financial_year": "2025-26",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "31 March 2026, so it belongs to financial year 2025-26."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_132.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "fy_boundary_april",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_132.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8001",
+        "date": "01-04-2026",
+        "vendor_name": "Shukla-Buch",
+        "gstin": "24UUOUO4604Y1Z5",
+        "taxable_value": 12500,
+        "cgst": 1125.0,
+        "sgst": 1125.0,
+        "igst": 0.0,
+        "total": 14750.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "1 April 2026, so it belongs to financial year 2026-27."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_133.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "large_amount",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_133.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8061",
+        "date": "19-10-2026",
+        "vendor_name": "Sethi, Dugar and Shere",
+        "gstin": "07LCENX3179L1ZM",
+        "taxable_value": 12125000.0,
+        "cgst": 1091250.0,
+        "sgst": 1091250.0,
+        "igst": 0.0,
+        "total": 14307500.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "Crore-level amounts printed with thousands separators."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_134.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "large_amount",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_134.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9556",
+        "date": "21-05-2026",
+        "vendor_name": "Bhandari-Atwal",
+        "gstin": "09IIPNA1848Z1ZN",
+        "taxable_value": 12125000.0,
+        "cgst": 1091250.0,
+        "sgst": 1091250.0,
+        "igst": 0.0,
+        "total": 14307500.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "Crore-level amounts printed with thousands separators."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_135.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "exempt",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_135.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4834",
+        "date": "09-07-2026",
+        "vendor_name": "Pant-Zachariah",
+        "gstin": "19CJPLV9174L1ZH",
+        "taxable_value": 750.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 0.0,
+        "total": 750.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "Exempt supply: no tax charged."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_136.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "missing_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_136.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9412",
+        "date": "02-06-2026",
+        "vendor_name": "Kulkarni-Deep",
+        "gstin": "",
+        "taxable_value": 900,
+        "cgst": 81.0,
+        "sgst": 81.0,
+        "igst": 0.0,
+        "total": 1062.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "No GSTIN line, so the parser returns UNKNOWN."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_137.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "alt_layout",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_137.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9248",
+        "date": "03-04-2026",
+        "vendor_name": "Buch, Pall and Gole",
+        "gstin": "27VAPQO4337K1ZX",
+        "taxable_value": 3445,
+        "cgst": 206.7,
+        "sgst": 206.7,
+        "igst": 0.0,
+        "total": 3858.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "extraction_incomplete"
+        ]
+      },
+      "note": "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 and the missing-amounts check flags it."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_138.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "alt_layout",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_138.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2393",
+        "date": "03-07-2026",
+        "vendor_name": "Chanda-Padmanabhan",
+        "gstin": "33HLOAC4669G1ZD",
+        "taxable_value": 12000,
+        "cgst": 300.0,
+        "sgst": 300.0,
+        "igst": 0.0,
+        "total": 12600.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "extraction_incomplete"
+        ]
+      },
+      "note": "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 and the missing-amounts check flags it."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_139.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "cross_client_same_number",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_139.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-8361",
+        "date": "23-08-2026",
+        "vendor_name": "Gulati-Parsa",
+        "gstin": "07WRTDO3363C1Z1",
+        "taxable_value": 19200,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 2304.0,
+        "total": 21504.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "Reuses INV-8361 dated 23-08-2026 from another client. Client isolation means this is not a duplicate."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_140.pdf",
+      "client": "Sharma Traders",
+      "category": "edge_cases",
+      "scenario": "no_text_pdf",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Sharma Traders/edge_cases/invoice_140.txt",
+      "expected_extraction": null,
+      "expected_financial_year": "UNKNOWN",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "extraction_incomplete",
+          "gstin_format"
+        ]
+      },
+      "note": "Empty page: every field parses as UNKNOWN, so both checks fail."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_141.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "fy_boundary_march",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_141.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9237",
+        "date": "31-03-2026",
+        "vendor_name": "Minhas PLC",
+        "gstin": "07FQKGV3148F1ZU",
+        "taxable_value": 1050,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 126.0,
+        "total": 1176.0
+      },
+      "expected_financial_year": "2025-26",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "31 March 2026, so it belongs to financial year 2025-26."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_142.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "fy_boundary_april",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_142.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2104",
+        "date": "01-04-2026",
+        "vendor_name": "Apte Group",
+        "gstin": "27DWFHL2528S1ZZ",
+        "taxable_value": 21900,
+        "cgst": 1314.0,
+        "sgst": 1314.0,
+        "igst": 0.0,
+        "total": 24528.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "1 April 2026, so it belongs to financial year 2026-27."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_143.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "large_amount",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_143.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-5748",
+        "date": "20-11-2026",
+        "vendor_name": "Kakar-Randhawa",
+        "gstin": "33WTXLE6118E1ZV",
+        "taxable_value": 12125000.0,
+        "cgst": 1091250.0,
+        "sgst": 1091250.0,
+        "igst": 0.0,
+        "total": 14307500.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "Crore-level amounts printed with thousands separators."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_144.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "large_amount",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_144.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-4539",
+        "date": "10-07-2026",
+        "vendor_name": "Garg and Sons",
+        "gstin": "27YPPKA1742G1ZI",
+        "taxable_value": 12125000.0,
+        "cgst": 1091250.0,
+        "sgst": 1091250.0,
+        "igst": 0.0,
+        "total": 14307500.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "Crore-level amounts printed with thousands separators."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_145.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "exempt",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_145.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-2127",
+        "date": "22-09-2026",
+        "vendor_name": "Jhaveri Inc",
+        "gstin": "19VCBYE8650O1ZX",
+        "taxable_value": 750.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 0.0,
+        "total": 750.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "Exempt supply: no tax charged."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_146.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "missing_gstin",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_146.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-3048",
+        "date": "18-08-2026",
+        "vendor_name": "Chawla and Sons",
+        "gstin": "",
+        "taxable_value": 49920,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 5990.4,
+        "total": 55910.4
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "gstin_format"
+        ]
+      },
+      "note": "No GSTIN line, so the parser returns UNKNOWN."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_147.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "alt_layout",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_147.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-9217",
+        "date": "03-09-2026",
+        "vendor_name": "Sandhu, Purohit and Panchal",
+        "gstin": "36CKYYL7045N1Z7",
+        "taxable_value": 11350,
+        "cgst": 1021.5,
+        "sgst": 1021.5,
+        "igst": 0.0,
+        "total": 13393.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "extraction_incomplete"
+        ]
+      },
+      "note": "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 and the missing-amounts check flags it."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_148.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "alt_layout",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_148.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-6302",
+        "date": "03-12-2026",
+        "vendor_name": "Ravel LLC",
+        "gstin": "19RUQDY8390T1Z7",
+        "taxable_value": 18240,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 3283.2,
+        "total": 21523.2
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "extraction_incomplete"
+        ]
+      },
+      "note": "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 and the missing-amounts check flags it."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_149.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "cross_client_same_number",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_149.txt",
+      "expected_extraction": {
+        "invoice_no": "INV-7059",
+        "date": "08-05-2026",
+        "vendor_name": "Raj and Sons",
+        "gstin": "29CPCGM4651B1ZZ",
+        "taxable_value": 19600,
+        "cgst": 1176.0,
+        "sgst": 1176.0,
+        "igst": 0.0,
+        "total": 21952.0
+      },
+      "expected_financial_year": "2026-27",
+      "expected_validation": {
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
+      },
+      "note": "Reuses INV-7059 dated 08-05-2026 from another client. Client isolation means this is not a duplicate."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_150.pdf",
+      "client": "Default CA Client",
+      "category": "edge_cases",
+      "scenario": "no_text_pdf",
+      "file_type": "pdf",
+      "extraction_path": "pdf_text",
+      "text_file": "extracted_text/Default CA Client/edge_cases/invoice_150.txt",
+      "expected_extraction": null,
+      "expected_financial_year": "UNKNOWN",
+      "expected_validation": {
+        "is_valid": false,
+        "status": "Needs Review",
+        "rules": [
+          "extraction_incomplete",
+          "gstin_format"
+        ]
+      },
+      "note": "Empty page: every field parses as UNKNOWN, so both checks fail."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/malformed/corrupt_invoice.pdf",
+      "client": "Sharma Traders",
+      "category": "malformed",
+      "scenario": "corrupt_invoice",
+      "file_type": "pdf",
+      "extraction_path": null,
+      "text_file": null,
+      "expected_extraction": null,
+      "expected_financial_year": null,
+      "expected_validation": {
+        "is_valid": false,
+        "status": "failed",
+        "rules": []
+      },
+      "note": "Expected to be rejected at upload or marked failed while processing."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/malformed/locked_invoice.pdf",
+      "client": "Sharma Traders",
+      "category": "malformed",
+      "scenario": "locked_invoice",
+      "file_type": "pdf",
+      "extraction_path": null,
+      "text_file": null,
+      "expected_extraction": null,
+      "expected_financial_year": null,
+      "expected_validation": {
+        "is_valid": false,
+        "status": "failed",
+        "rules": []
+      },
+      "note": "Expected to be rejected at upload or marked failed while processing."
+    },
+    {
+      "file": "synthetic_invoices/Sharma Traders/malformed/invoice_notes.txt",
+      "client": "Sharma Traders",
+      "category": "malformed",
+      "scenario": "invoice_notes",
+      "file_type": "txt",
+      "extraction_path": null,
+      "text_file": null,
+      "expected_extraction": null,
+      "expected_financial_year": null,
+      "expected_validation": {
+        "is_valid": false,
+        "status": "failed",
+        "rules": []
+      },
+      "note": "Expected to be rejected at upload or marked failed while processing."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/malformed/corrupt_invoice.pdf",
+      "client": "Default CA Client",
+      "category": "malformed",
+      "scenario": "corrupt_invoice",
+      "file_type": "pdf",
+      "extraction_path": null,
+      "text_file": null,
+      "expected_extraction": null,
+      "expected_financial_year": null,
+      "expected_validation": {
+        "is_valid": false,
+        "status": "failed",
+        "rules": []
+      },
+      "note": "Expected to be rejected at upload or marked failed while processing."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/malformed/locked_invoice.pdf",
+      "client": "Default CA Client",
+      "category": "malformed",
+      "scenario": "locked_invoice",
+      "file_type": "pdf",
+      "extraction_path": null,
+      "text_file": null,
+      "expected_extraction": null,
+      "expected_financial_year": null,
+      "expected_validation": {
+        "is_valid": false,
+        "status": "failed",
+        "rules": []
+      },
+      "note": "Expected to be rejected at upload or marked failed while processing."
+    },
+    {
+      "file": "synthetic_invoices/Default CA Client/malformed/invoice_notes.txt",
+      "client": "Default CA Client",
+      "category": "malformed",
+      "scenario": "invoice_notes",
+      "file_type": "txt",
+      "extraction_path": null,
+      "text_file": null,
+      "expected_extraction": null,
+      "expected_financial_year": null,
+      "expected_validation": {
+        "is_valid": false,
+        "status": "failed",
+        "rules": []
+      },
+      "note": "Expected to be rejected at upload or marked failed while processing."
+    }
+  ]
+}

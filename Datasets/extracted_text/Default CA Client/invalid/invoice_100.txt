@@ -1,0 +1,9 @@
+TAX INVOICE: INV-6926
+Date: 13-04-2026
+Vendor: Chandran-Deep
+GSTIN: 33UBPFM2820U1ZX
+Item | Qty | Rate
+Mollitia Odio | 5 | 1250
+Taxable Value: 6,250.00
+CGST: 375.00 | SGST: 375.00 | IGST: 0.00
+TOTAL: 7,000.00

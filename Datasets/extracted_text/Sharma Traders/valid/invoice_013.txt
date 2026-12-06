@@ -1,0 +1,11 @@
+TAX INVOICE: INV-2611
+Date: 25-09-2026
+Vendor: Sandhu-Samra
+GSTIN: 27HZQYG2271K1ZI
+Item | Qty | Rate
+Excepturi Minima | 6 | 2400
+Quisquam Earum | 2 | 275
+Accusamus Error | 6 | 275
+Taxable Value: 16,600.00
+CGST: 1,494.00 | SGST: 1,494.00 | IGST: 0.00
+TOTAL: 19,588.00

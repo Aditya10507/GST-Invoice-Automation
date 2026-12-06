@@ -1,0 +1,10 @@
+TAX INVOICE: INV-8072
+Date: 14-04-2026
+Vendor: Sibal-Kapur
+GSTIN: 19LRXGY8589U1ZX
+Item | Qty | Rate
+Provident Maiores | 8 | 480
+Assumenda Facilis | 5 | 150
+Taxable Value: 4,590.00
+CGST: 413.10 | SGST: 413.10 | IGST: 0.00
+TOTAL: 5,416.20

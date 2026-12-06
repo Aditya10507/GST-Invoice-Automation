@@ -1,0 +1,9 @@
+TAX INVOICE: INV-5104
+Date: 29-11-2026
+Vendor: Chanda-Raj
+GSTIN: 36BCKKX8382E1Z3
+Item | Qty | Rate
+Voluptate Officiis | 10 | 4800
+Taxable Value: 48,000.00
+CGST: 0.00 | SGST: 0.00 | IGST: 2,400.00
+TOTAL: 50,400.00

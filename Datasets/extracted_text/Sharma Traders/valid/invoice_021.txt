@@ -1,0 +1,10 @@
+TAX INVOICE: INV-2538
+Date: 26-11-2026
+Vendor: Nanda Ltd
+GSTIN: 29WTZBU3955E1ZQ
+Item | Qty | Rate
+Doloremque Fugiat | 6 | 960
+Dolore Saepe | 6 | 960
+Taxable Value: 11,520.00
+CGST: 1,036.80 | SGST: 1,036.80 | IGST: 0.00
+TOTAL: 13,593.60

@@ -1,0 +1,11 @@
+TAX INVOICE: INV-6649
+Date: 16-04-2026
+Vendor: Atwal, Prabhakar and Chada
+GSTIN: 19DLZIO1419B1ZI
+Item | Qty | Rate
+Pariatur Dicta | 1 | 480
+Delectus Reprehenderit | 10 | 3600
+Tempore Sit | 5 | 4800
+Taxable Value: 60,480.00
+CGST: 5,443.20 | SGST: 5,758.20 | IGST: 0.00
+TOTAL: 71,681.40

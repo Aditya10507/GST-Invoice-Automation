@@ -1,0 +1,10 @@
+TAX INVOICE: INV-9472
+Date: 16-05-2026
+Vendor: Chawla-Misra
+GSTIN: 19DBSGM9748X1ZB
+Item | Qty | Rate
+Atque Quo | 7 | 3600
+Consectetur Voluptas | 9 | 3600
+Taxable Value: 57,600.00
+CGST: 5,184.00 | SGST: 5,184.00 | IGST: 0.00
+TOTAL: 67,968.00

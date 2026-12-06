@@ -1,0 +1,11 @@
+TAX INVOICE: INV-8091
+Date: 20-05-2026
+Vendor: Modi, Ratti and Radhakrishnan
+GSTIN: 07QAPGE6396F1Z4
+Item | Qty | Rate
+Pariatur Nulla | 1 | 1250
+Magni Voluptatibus | 6 | 3600
+Iusto Eveniet | 7 | 275
+Taxable Value: 24,775.00
+CGST: 0.00 | SGST: 0.00 | IGST: 4,459.50
+TOTAL: 29,435.50

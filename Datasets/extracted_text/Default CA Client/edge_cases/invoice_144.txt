@@ -1,0 +1,9 @@
+TAX INVOICE: INV-4539
+Date: 10-07-2026
+Vendor: Garg and Sons
+GSTIN: 27YPPKA1742G1ZI
+Item | Qty | Rate
+Machinery Unit | 25 | 485000
+Taxable Value: 12,125,000.00
+CGST: 1,091,250.00 | SGST: 1,091,250.00 | IGST: 0.00
+TOTAL: 14,307,500.00

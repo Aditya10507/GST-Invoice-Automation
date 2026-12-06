@@ -1,0 +1,10 @@
+TAX INVOICE: INV-7508
+Date: 20-06-2026
+Vendor: Gaba Ltd
+GSTIN: 27NZGBM8828O1Z6
+Item | Qty | Rate
+Ipsum Laudantium | 5 | 3600
+Unde Recusandae | 3 | 4800
+Taxable Value: 32,400.00
+CGST: 1,944.00 | SGST: 1,944.00 | IGST: 0.00
+TOTAL: 36,288.00

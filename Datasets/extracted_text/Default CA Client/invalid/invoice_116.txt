@@ -1,0 +1,11 @@
+TAX INVOICE: INV-9901
+Date: 24-04-2026
+Vendor: Mahal, Padmanabhan and Gandhi
+GSTIN: 09LWYGH2325D1ZH
+Item | Qty | Rate
+Provident Officia | 3 | 3600
+Dignissimos Perferendis | 1 | 3600
+Blanditiis Hic | 9 | 960
+Taxable Value: 23,040.00
+CGST: 1,382.40 | SGST: 1,382.40 | IGST: 0.00
+TOTAL: 26,143.80

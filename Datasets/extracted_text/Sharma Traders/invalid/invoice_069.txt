@@ -1,0 +1,11 @@
+TAX INVOICE: INV-6782
+Date: 17-08-2026
+Vendor: Lad-Sarin
+GSTIN: 33YNNBF1450M1ZS
+Item | Qty | Rate
+In Modi | 7 | 3600
+Deserunt Velit | 6 | 960
+Omnis Amet | 7 | 480
+Taxable Value: 34,320.00
+CGST: 3,088.80 | SGST: 3,088.80 | IGST: 6,177.60
+TOTAL: 46,675.20

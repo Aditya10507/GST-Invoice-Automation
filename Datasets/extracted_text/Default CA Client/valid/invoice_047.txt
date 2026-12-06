@@ -1,0 +1,10 @@
+TAX INVOICE: INV-5069
+Date: 07-05-2026
+Vendor: Bansal-Gole
+GSTIN: 33ENVCV7174G1ZF
+Item | Qty | Rate
+Repudiandae Voluptas | 1 | 275
+Voluptatum Tempora | 4 | 2400
+Taxable Value: 9,875.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,185.00
+TOTAL: 11,060.00

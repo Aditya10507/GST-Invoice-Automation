@@ -1,0 +1,10 @@
+TAX INVOICE: INV-7157
+Date: 05-10-2026
+Vendor: Banik-Bhatia
+GSTIN: 36JFOGS2852V1Z8
+Item | Qty | Rate
+Incidunt Mollitia | 5 | 150
+Quaerat Labore | 10 | 960
+Taxable Value: 10,350.00
+CGST: 258.75 | SGST: 258.75 | IGST: 0.00
+TOTAL: 10,867.50

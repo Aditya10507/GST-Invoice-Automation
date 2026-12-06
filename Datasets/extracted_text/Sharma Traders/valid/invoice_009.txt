@@ -1,0 +1,11 @@
+TAX INVOICE: INV-3522
+Date: 09-05-2026
+Vendor: Contractor-Bhalla
+GSTIN: 33BQQUR8875Y1ZJ
+Item | Qty | Rate
+Harum Eligendi | 9 | 2400
+Cumque Pariatur | 8 | 4800
+Itaque Omnis | 10 | 4800
+Taxable Value: 108,000.00
+CGST: 9,720.00 | SGST: 9,720.00 | IGST: 0.00
+TOTAL: 127,440.00

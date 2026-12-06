@@ -1,0 +1,11 @@
+TAX INVOICE: INV-1658
+Date: 24-10-2026
+Vendor: Mutti Inc
+GSTIN: 33SMWAB3364K1ZP
+Item | Qty | Rate
+Iste Ipsum | 3 | 960
+Nulla Quidem | 1 | 3600
+Alias Exercitationem | 1 | 2400
+Taxable Value: 8,880.00
+CGST: 799.20 | SGST: 1,096.20 | IGST: 0.00
+TOTAL: 10,775.40

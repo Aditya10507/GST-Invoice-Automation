@@ -1,0 +1,10 @@
+TAX INVOICE: INV-4669
+Date: 12-10-2026
+Vendor: Lad LLC
+GSTIN: 24YZDKA8709P1Z9
+Item | Qty | Rate
+Consequatur Doloribus | 7 | 150
+Fugiat Veritatis | 8 | 3600
+Taxable Value: 29,850.00
+CGST: 0.00 | SGST: 0.00 | IGST: 3,582.00
+TOTAL: 33,494.00

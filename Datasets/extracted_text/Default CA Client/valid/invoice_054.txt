@@ -1,0 +1,9 @@
+TAX INVOICE: INV-5507
+Date: 09-10-2026
+Vendor: Golla-Tata
+GSTIN: 09TLDFI9215D1ZD
+Item | Qty | Rate
+Perferendis Totam | 10 | 480
+Taxable Value: 4,800.00
+CGST: 0.00 | SGST: 0.00 | IGST: 576.00
+TOTAL: 5,376.00

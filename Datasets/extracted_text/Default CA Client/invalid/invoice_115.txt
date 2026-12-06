@@ -1,0 +1,11 @@
+TAX INVOICE: INV-6231
+Date: 06-06-2026
+Vendor: Sharma, Kumer and Kaur
+GSTIN: 29HDNLM7539L1ZL
+Item | Qty | Rate
+Sunt Dolor | 5 | 150
+Occaecati Quae | 10 | 3600
+Magni Laudantium | 5 | 150
+Taxable Value: 37,500.00
+CGST: 0.00 | SGST: 0.00 | IGST: 4,500.00
+TOTAL: 42,068.00

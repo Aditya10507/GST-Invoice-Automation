@@ -1,0 +1,11 @@
+TAX INVOICE: INV-7468
+Date: 08-08-2026
+Vendor: Handa Group
+GSTIN: 24YHJOJ8625W1ZX
+Item | Qty | Rate
+Totam Id | 4 | 3600
+Dolorem Qui | 6 | 275
+Est Deleniti | 5 | 275
+Taxable Value: 17,425.00
+CGST: 0.00 | SGST: 0.00 | IGST: 3,136.50
+TOTAL: 20,561.50

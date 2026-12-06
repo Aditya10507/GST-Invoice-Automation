@@ -1,0 +1,10 @@
+TAX INVOICE: INV-6531
+Date: 21-10-2026
+Vendor: Seshadri Group
+GSTIN: 19IZRRM6720N1ZZ
+Item | Qty | Rate
+Facilis In | 6 | 2400
+Rem Eum | 4 | 2400
+Taxable Value: 24,000.00
+CGST: 0.00 | SGST: 0.00 | IGST: 2,880.00
+TOTAL: 26,880.00

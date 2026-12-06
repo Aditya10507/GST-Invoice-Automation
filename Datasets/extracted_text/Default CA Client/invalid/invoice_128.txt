@@ -1,0 +1,11 @@
+TAX INVOICE: INV-7550
+Date: 29-07-2026
+Vendor: Tella-Saran
+GSTIN: 19KRODI1368P1ZM
+Item | Qty | Rate
+Excepturi Excepturi | 9 | 2400
+Magni Quod | 10 | 4800
+Aspernatur Dolorum | 2 | 150
+Taxable Value: 69,900.00
+CGST: 1,747.50 | SGST: 1,747.50 | IGST: 0.00
+TOTAL: 73,395.00

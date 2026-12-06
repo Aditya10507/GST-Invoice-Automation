@@ -1,0 +1,10 @@
+TAX INVOICE: INV-4657
+Date: 24-06-2026
+Vendor: Yogi, Kapoor and Bains
+GSTIN: 07SHOGV8970W1ZG
+Item | Qty | Rate
+Labore Perspiciatis | 1 | 2400
+Incidunt Vero | 8 | 4800
+Taxable Value: 40,800.00
+CGST: 3,672.00 | SGST: 3,772.00 | IGST: 0.00
+TOTAL: 48,244.00

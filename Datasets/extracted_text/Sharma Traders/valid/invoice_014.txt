@@ -1,0 +1,10 @@
+TAX INVOICE: INV-2587
+Date: 25-05-2026
+Vendor: Bhat PLC
+GSTIN: 07CVIRG9456H1Z7
+Item | Qty | Rate
+Excepturi Sit | 7 | 150
+Quas Repudiandae | 2 | 2400
+Taxable Value: 5,850.00
+CGST: 526.50 | SGST: 526.50 | IGST: 0.00
+TOTAL: 6,903.00

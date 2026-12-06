@@ -1,0 +1,9 @@
+TAX INVOICE: INV-1334
+Date: 05-09-2026
+Vendor: Sridhar, Shetty and Vasa
+GSTIN: 27SLTFE3997C1Z6
+Item | Qty | Rate
+Eaque Architecto | 10 | 4800
+Taxable Value: 48,000.00
+CGST: 4,320.00 | SGST: 4,320.00 | IGST: 8,640.00
+TOTAL: 65,280.00

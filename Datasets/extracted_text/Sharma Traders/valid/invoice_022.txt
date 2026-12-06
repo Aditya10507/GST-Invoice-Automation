@@ -1,0 +1,9 @@
+TAX INVOICE: INV-7059
+Date: 08-05-2026
+Vendor: Munshi, Tara and Handa
+GSTIN: 09SJVEQ2615U1ZK
+Item | Qty | Rate
+Aspernatur Debitis | 6 | 480
+Taxable Value: 2,880.00
+CGST: 0.00 | SGST: 0.00 | IGST: 345.60
+TOTAL: 3,225.60

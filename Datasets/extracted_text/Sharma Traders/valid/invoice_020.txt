@@ -1,0 +1,9 @@
+TAX INVOICE: INV-2395
+Date: 15-05-2026
+Vendor: Konda-Deshmukh
+GSTIN: 07KMLCD3596D1ZJ
+Item | Qty | Rate
+Autem Similique | 2 | 150
+Taxable Value: 300.00
+CGST: 0.00 | SGST: 0.00 | IGST: 36.00
+TOTAL: 336.00

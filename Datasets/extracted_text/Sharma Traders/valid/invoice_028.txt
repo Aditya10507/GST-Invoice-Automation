@@ -1,0 +1,11 @@
+TAX INVOICE: INV-1982
+Date: 01-08-2026
+Vendor: Bansal-Bhatti
+GSTIN: 07ZWEJO1336Z1ZQ
+Item | Qty | Rate
+Esse Autem | 3 | 960
+Laboriosam Veniam | 2 | 1250
+Illum Sequi | 8 | 275
+Taxable Value: 7,580.00
+CGST: 0.00 | SGST: 0.00 | IGST: 909.60
+TOTAL: 8,489.60

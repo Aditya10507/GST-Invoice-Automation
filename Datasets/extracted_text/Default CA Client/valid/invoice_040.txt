@@ -1,0 +1,10 @@
+TAX INVOICE: INV-4547
+Date: 16-11-2026
+Vendor: Shenoy, Bose and Kara
+GSTIN: 09DEYDB5174R1ZE
+Item | Qty | Rate
+Laudantium Optio | 9 | 960
+Velit Velit | 4 | 150
+Taxable Value: 9,240.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,663.20
+TOTAL: 10,903.20

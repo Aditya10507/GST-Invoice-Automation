@@ -1,0 +1,9 @@
+TAX INVOICE: INV-4955
+Date: 19-05-2026
+Vendor: Narasimhan-Salvi
+GSTIN: 09HZEDG7963M1ZX
+Item | Qty | Rate
+Sequi Ipsam | 7 | 3600
+Taxable Value: 25,200.00
+CGST: 1,512.00 | SGST: 1,512.00 | IGST: 0.00
+TOTAL: 28,224.00

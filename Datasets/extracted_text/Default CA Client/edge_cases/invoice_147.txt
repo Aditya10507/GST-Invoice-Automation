@@ -1,0 +1,13 @@
+Tax Invoice
+Invoice Serial No. 9217
+Invoice Date 03-09-2026
+Supplier Name Sandhu, Purohit and Panchal
+Supplier GSTIN 36CKYYL7045N1Z7
+Description | Quantity | Unit Price
+Delectus Cupiditate | 8 | 1250
+Earum Nisi | 9 | 150
+Amount Before Tax 11,350.00
+Central Tax 1,021.50
+State Tax 1,021.50
+Integrated Tax 0.00
+Net Amount Payable 13,393.00

@@ -1,0 +1,9 @@
+TAX INVOICE: INV-2634
+Date: 11-06-2026
+Vendor: Loke, Varma and Varkey
+GSTIN: 29DXBEV1843D1Z5
+Item | Qty | Rate
+Tempore Eum | 2 | 4800
+Taxable Value: 9,600.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,152.00
+TOTAL: 10,752.00

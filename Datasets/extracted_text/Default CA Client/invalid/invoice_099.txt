@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9781
+Date: 16-09-2026
+Vendor: Modi-Prabhu
+GSTIN: 27KWLIH1557E1ZX
+Item | Qty | Rate
+Quisquam Repellat | 7 | 960
+Taxable Value: 6,720.00
+CGST: 0.00 | SGST: 0.00 | IGST: 806.40
+TOTAL: 7,526.40

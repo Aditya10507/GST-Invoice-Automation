@@ -1,0 +1,9 @@
+TAX INVOICE: INV-7807
+Date: 14-06-2026
+Vendor: Balakrishnan, Sur and Kalita
+GSTIN: 27ZTNJD2005H1ZX
+Item | Qty | Rate
+Reiciendis Est | 4 | 275
+Taxable Value: 1,100.00
+CGST: 99.00 | SGST: 99.00 | IGST: 0.00
+TOTAL: 2,162.00

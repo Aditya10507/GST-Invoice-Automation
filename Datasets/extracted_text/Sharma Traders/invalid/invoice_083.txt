@@ -1,0 +1,11 @@
+TAX INVOICE: INV-9433
+Date: 17-05-2026
+Vendor: Sagar Group
+GSTIN: 24UFXPD5984M1ZQ
+Item | Qty | Rate
+Voluptate Ea | 6 | 275
+Est Odit | 4 | 1250
+Consectetur Quibusdam | 9 | 3600
+Taxable Value: 39,050.00
+CGST: 3,514.50 | SGST: 3,514.50 | IGST: 0.00
+TOTAL: 46,578.00

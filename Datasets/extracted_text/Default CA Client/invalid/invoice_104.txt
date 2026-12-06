@@ -1,0 +1,10 @@
+TAX INVOICE: INV-3111
+Date: 25-07-2026
+Vendor: Sha-Nagi
+GSTIN: 33CVUOW8359F1ZN
+Item | Qty | Rate
+Nihil Autem | 3 | 150
+Nostrum A | 9 | 2400
+Taxable Value: 22,050.00
+CGST: 1,984.50 | SGST: 1,984.50 | IGST: 3,969.00
+TOTAL: 29,988.00

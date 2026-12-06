@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9228
+Date: 11-10-2026
+Vendor: Bhakta, Ganguly and Parekh
+GSTIN: 27NXNIA9557Y1Z5
+Item | Qty | Rate
+Accusantium Doloremque | 9 | 4800
+Taxable Value: 43,200.00
+CGST: 0.00 | SGST: 0.00 | IGST: 2,160.00
+TOTAL: 45,360.00

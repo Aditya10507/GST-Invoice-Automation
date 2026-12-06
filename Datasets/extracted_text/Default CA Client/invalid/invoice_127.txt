@@ -1,0 +1,11 @@
+TAX INVOICE: INV-4728
+Date: 12-08-2026
+Vendor: Majumdar, Dixit and Munshi
+GSTIN: 33ZWXCF7742M1ZH
+Item | Qty | Rate
+Rerum Dicta | 3 | 480
+Corrupti Eum | 10 | 1250
+Error Dolor | 4 | 2400
+Taxable Value: 23,540.00
+CGST: 588.50 | SGST: 588.50 | IGST: 0.00
+TOTAL: 24,717.00

@@ -1,0 +1,10 @@
+TAX INVOICE: INV-6531
+Date: 21-10-2026
+Vendor: Bora, Hegde and Sood
+GSTIN: 36DFPHL9951G1Z3
+Item | Qty | Rate
+Quam Quisquam | 8 | 960
+Eius Impedit | 3 | 3600
+Taxable Value: 18,480.00
+CGST: 1,108.80 | SGST: 1,108.80 | IGST: 0.00
+TOTAL: 20,697.60

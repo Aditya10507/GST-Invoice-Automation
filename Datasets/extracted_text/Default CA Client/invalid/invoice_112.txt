@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9855
+Date: 14-08-2026
+Vendor: Narula LLC
+GSTIN: 36UWHTY5595I1Z0
+Item | Qty | Rate
+Impedit Repudiandae | 7 | 275
+Taxable Value: 1,925.00
+CGST: 173.25 | SGST: 510.25 | IGST: 0.00
+TOTAL: 2,608.50

@@ -1,0 +1,10 @@
+TAX INVOICE: INV-4586
+Date: 24-10-2026
+Vendor: Sehgal, Konda and Rege
+GSTIN: 27HZJNN2999M1ZV
+Item | Qty | Rate
+Quis Rerum | 6 | 2400
+Id Ut | 3 | 150
+Taxable Value: 14,850.00
+CGST: 1,336.50 | SGST: 1,389.50 | IGST: 0.00
+TOTAL: 17,576.00

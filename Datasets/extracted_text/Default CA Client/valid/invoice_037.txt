@@ -1,0 +1,9 @@
+TAX INVOICE: INV-8857
+Date: 03-06-2026
+Vendor: Rana, Hora and Bhardwaj
+GSTIN: 09LPFUJ1752U1ZN
+Item | Qty | Rate
+Culpa Magnam | 3 | 3600
+Taxable Value: 10,800.00
+CGST: 972.00 | SGST: 972.00 | IGST: 0.00
+TOTAL: 12,744.00

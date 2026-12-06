@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9419
+Date: 30-07-2026
+Vendor: Jayaraman-Jani
+GSTIN: 24JWXUQ2188G1ZH
+Item | Qty | Rate
+Necessitatibus Quae | 4 | 480
+Taxable Value: 1,920.00
+CGST: 0.00 | SGST: 0.00 | IGST: 345.60
+TOTAL: 2,265.60

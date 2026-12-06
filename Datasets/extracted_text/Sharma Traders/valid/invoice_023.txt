@@ -1,0 +1,10 @@
+TAX INVOICE: INV-4550
+Date: 23-07-2026
+Vendor: Khurana, Shere and Balakrishnan
+GSTIN: 36VHGPH4801A1Z1
+Item | Qty | Rate
+Placeat Officia | 5 | 960
+Rem Cupiditate | 1 | 960
+Taxable Value: 5,760.00
+CGST: 345.60 | SGST: 345.60 | IGST: 0.00
+TOTAL: 6,451.20

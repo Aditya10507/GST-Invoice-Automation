@@ -1,0 +1,11 @@
+TAX INVOICE: INV-3218
+Date: 10-10-2026
+Vendor: Walia, Ahuja and Divan
+GSTIN: 36LUHZW6457N1ZX
+Item | Qty | Rate
+Veritatis Blanditiis | 7 | 3600
+Veritatis Minus | 4 | 960
+Earum Iusto | 8 | 275
+Taxable Value: 31,240.00
+CGST: 0.00 | SGST: 0.00 | IGST: 5,623.20
+TOTAL: 36,863.20

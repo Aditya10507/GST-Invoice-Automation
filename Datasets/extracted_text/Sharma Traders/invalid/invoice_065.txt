@@ -1,0 +1,10 @@
+TAX INVOICE: INV-9000
+Date: 21-05-2026
+Vendor: Sule-Goel
+GSTIN: 27JDAMI5834J1ZX
+Item | Qty | Rate
+Consequuntur At | 9 | 150
+Reprehenderit Voluptate | 5 | 2400
+Taxable Value: 13,350.00
+CGST: 801.00 | SGST: 801.00 | IGST: 0.00
+TOTAL: 14,952.00

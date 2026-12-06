@@ -1,0 +1,4 @@
+# Generated invoice files are binary; never apply line-ending conversion to them.
+Datasets/synthetic_invoices/**/*.pdf binary
+Datasets/synthetic_invoices/**/*.jpg binary
+Datasets/synthetic_invoices/**/*.png binary

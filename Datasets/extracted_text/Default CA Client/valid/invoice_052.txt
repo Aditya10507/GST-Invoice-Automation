@@ -1,0 +1,10 @@
+TAX INVOICE: INV-9016
+Date: 04-11-2026
+Vendor: Srinivas, Mangat and Jhaveri
+GSTIN: 07OPZUE8331Q1ZY
+Item | Qty | Rate
+Eveniet Aliquam | 8 | 4800
+Nobis Ducimus | 5 | 275
+Taxable Value: 39,775.00
+CGST: 994.38 | SGST: 994.38 | IGST: 0.00
+TOTAL: 41,763.76

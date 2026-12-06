@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9456
+Date: 27-07-2026
+Vendor: Gala Inc
+GSTIN: 29GIRDX6391U1Z2
+Item | Qty | Rate
+Optio Dolore | 8 | 2400
+Taxable Value: 19,200.00
+CGST: 1,152.00 | SGST: 1,152.00 | IGST: 0.00
+TOTAL: 21,584.00

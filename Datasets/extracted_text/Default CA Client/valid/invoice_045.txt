@@ -1,0 +1,9 @@
+TAX INVOICE: INV-4728
+Date: 12-08-2026
+Vendor: D'Alia and Sons
+GSTIN: 24PQLBX5249B1Z6
+Item | Qty | Rate
+Labore Natus | 9 | 960
+Taxable Value: 8,640.00
+CGST: 518.40 | SGST: 518.40 | IGST: 0.00
+TOTAL: 9,676.80

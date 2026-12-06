@@ -1,0 +1,11 @@
+TAX INVOICE: INV-7216
+Date: 16-08-2026
+Vendor: Agarwal, Srivastava and Bajaj
+GSTIN: 19AAESA1880Y1Z3
+Item | Qty | Rate
+Doloremque Autem | 2 | 275
+Voluptate Fugiat | 7 | 275
+Deleniti Molestias | 5 | 4800
+Taxable Value: 26,475.00
+CGST: 0.00 | SGST: 0.00 | IGST: 3,177.00
+TOTAL: 29,652.00

@@ -1,0 +1,10 @@
+TAX INVOICE: INV-7194
+Date: 10-06-2026
+Vendor: Narain-Sachar
+GSTIN: 07YIRYW5221Y1ZV
+Item | Qty | Rate
+Corrupti Est | 4 | 480
+Atque Suscipit | 6 | 480
+Taxable Value: 4,800.00
+CGST: 0.00 | SGST: 0.00 | IGST: 240.00
+TOTAL: 5,040.00

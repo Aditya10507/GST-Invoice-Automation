@@ -1,0 +1,11 @@
+TAX INVOICE: INV-2245
+Date: 29-09-2026
+Vendor: Nagi-Doshi
+GSTIN: 27EMVUL9609A1Z7
+Item | Qty | Rate
+Exercitationem Adipisci | 3 | 3600
+Odit Tempora | 9 | 1250
+Inventore Assumenda | 7 | 960
+Taxable Value: 28,770.00
+CGST: 719.25 | SGST: 719.25 | IGST: 0.00
+TOTAL: 30,208.50

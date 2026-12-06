@@ -1,0 +1,10 @@
+TAX INVOICE: INV-8832
+Date: 14-09-2026
+Vendor: Aggarwal-Vig
+GSTIN: 09IBUIL3710C1Z9
+Item | Qty | Rate
+Tempora Provident | 3 | 4800
+Illum Nemo | 5 | 960
+Taxable Value: 19,200.00
+CGST: 0.00 | SGST: 0.00 | IGST: 960.00
+TOTAL: 20,160.00

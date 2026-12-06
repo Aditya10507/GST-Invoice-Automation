@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9750
+Date: 05-10-2026
+Vendor: Divan, Sawhney and Puri
+GSTIN: 09ENNYR5816P1ZY
+Item | Qty | Rate
+Tempore Expedita | 3 | 960
+Taxable Value: 2,880.00
+CGST: 0.00 | SGST: 0.00 | IGST: 144.00
+TOTAL: 3,024.00

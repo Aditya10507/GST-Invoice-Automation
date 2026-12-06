@@ -1,0 +1,11 @@
+TAX INVOICE: INV-8441
+Date: 11-11-2026
+Vendor: Varty, Bhatti and Mahajan
+GSTIN: 27MYPNG3669G1Z2
+Item | Qty | Rate
+Facilis Id | 8 | 3600
+Tempora Dolor | 3 | 4800
+Sapiente Temporibus | 7 | 4800
+Taxable Value: 76,800.00
+CGST: 0.00 | SGST: 0.00 | IGST: 13,824.00
+TOTAL: 90,624.00

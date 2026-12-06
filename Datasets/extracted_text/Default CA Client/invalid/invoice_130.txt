@@ -1,0 +1,11 @@
+TAX INVOICE: INV-8832
+Date: 14-09-2026
+Vendor: Kadakia Ltd
+GSTIN: 07KLFVV5268F1ZE
+Item | Qty | Rate
+Cum Magnam | 5 | 1250
+Tempore Debitis | 6 | 4800
+Ut Odit | 9 | 2400
+Taxable Value: 56,650.00
+CGST: 0.00 | SGST: 0.00 | IGST: 10,197.00
+TOTAL: 66,847.00

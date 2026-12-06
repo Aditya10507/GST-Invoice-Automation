@@ -1,0 +1,10 @@
+TAX INVOICE: INV-4811
+Date: 17-06-2026
+Vendor: Bir, Mukhopadhyay and Sem
+GSTIN: 24QRSWO3578O1ZX
+Item | Qty | Rate
+Eius Error | 10 | 275
+Repudiandae Ea | 5 | 4800
+Taxable Value: 26,750.00
+CGST: 0.00 | SGST: 0.00 | IGST: 4,815.00
+TOTAL: 31,565.00

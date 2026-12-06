@@ -1,0 +1,11 @@
+TAX INVOICE: INV-5888
+Date: 10-09-2026
+Vendor: Kari-Venkataraman
+GSTIN: 36IYZJS4772Z1ZW
+Item | Qty | Rate
+Aut Ipsa | 5 | 960
+Laudantium Rem | 4 | 480
+Eveniet Cum | 10 | 275
+Taxable Value: 9,470.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,704.60
+TOTAL: 11,174.60

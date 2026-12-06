@@ -1,0 +1,10 @@
+TAX INVOICE: INV-6930
+Date: 19-10-2026
+Vendor: Chana, Anne and Luthra
+GSTIN: 07MXLTM5979K1ZK
+Item | Qty | Rate
+Aliquid Delectus | 9 | 480
+Magni A | 5 | 1250
+Taxable Value: 10,570.00
+CGST: 951.30 | SGST: 951.30 | IGST: 1,902.60
+TOTAL: 14,375.20

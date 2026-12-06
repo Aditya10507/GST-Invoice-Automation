@@ -1,0 +1,9 @@
+TAX INVOICE: INV-3489
+Date: 04-07-2026
+Vendor: Dutt-Mitter
+GSTIN: 19WFJBX8893D1ZU
+Item | Qty | Rate
+Aut Mollitia | 6 | 275
+Taxable Value: 1,650.00
+CGST: 0.00 | SGST: 0.00 | IGST: 198.00
+TOTAL: 1,848.00

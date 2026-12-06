@@ -1,0 +1,9 @@
+TAX INVOICE: INV-5496
+Date: 08-10-2026
+Vendor: Sachar LLC
+GSTIN: 29THEXE3403H1Z4
+Item | Qty | Rate
+Quidem Impedit | 9 | 480
+Taxable Value: 4,320.00
+CGST: 0.00 | SGST: 0.00 | IGST: 518.40
+TOTAL: 5,129.40

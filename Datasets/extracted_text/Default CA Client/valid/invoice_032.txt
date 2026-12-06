@@ -1,0 +1,11 @@
+TAX INVOICE: INV-1536
+Date: 03-11-2026
+Vendor: Basak PLC
+GSTIN: 19LAQQC1161I1ZL
+Item | Qty | Rate
+Provident Saepe | 10 | 150
+Voluptates Vel | 1 | 150
+Quos Quia | 7 | 480
+Taxable Value: 5,010.00
+CGST: 0.00 | SGST: 0.00 | IGST: 901.80
+TOTAL: 5,911.80

@@ -1,0 +1,10 @@
+TAX INVOICE: INV-8389
+Date: 01-05-2026
+Vendor: Munshi-Acharya
+GSTIN: 24OSCYD2026D1ZI
+Item | Qty | Rate
+Amet Corporis | 10 | 3600
+Commodi Veritatis | 4 | 275
+Taxable Value: 37,100.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,855.00
+TOTAL: 38,955.00

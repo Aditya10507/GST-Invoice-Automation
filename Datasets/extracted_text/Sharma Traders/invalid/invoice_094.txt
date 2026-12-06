@@ -1,0 +1,11 @@
+TAX INVOICE: INV-1017
+Date: 12-04-2026
+Vendor: Narayan-Thakur
+GSTIN: 36QWAVA5618W1ZI
+Item | Qty | Rate
+Veniam Exercitationem | 10 | 960
+Quaerat Sit | 3 | 480
+Sed Excepturi | 1 | 960
+Taxable Value: 12,000.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,440.00
+TOTAL: 13,440.00

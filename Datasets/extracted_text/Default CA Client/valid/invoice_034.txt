@@ -1,0 +1,10 @@
+TAX INVOICE: INV-1636
+Date: 19-06-2026
+Vendor: Date PLC
+GSTIN: 07LCKKO9797A1ZQ
+Item | Qty | Rate
+Quia Quae | 3 | 150
+Perspiciatis Quas | 1 | 4800
+Taxable Value: 5,250.00
+CGST: 131.25 | SGST: 131.25 | IGST: 0.00
+TOTAL: 5,512.50

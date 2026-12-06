@@ -1,0 +1,11 @@
+TAX INVOICE: INV-1017
+Date: 12-04-2026
+Vendor: Seshadri, Devi and Buch
+GSTIN: 27RWBWR9746D1ZU
+Item | Qty | Rate
+Culpa Explicabo | 9 | 3600
+Placeat Asperiores | 2 | 4800
+At Ipsum | 2 | 150
+Taxable Value: 42,300.00
+CGST: 1,057.50 | SGST: 1,057.50 | IGST: 0.00
+TOTAL: 44,415.00

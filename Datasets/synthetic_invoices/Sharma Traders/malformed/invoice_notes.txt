@@ -1,0 +1,2 @@
+Scanned invoice notes - not an invoice file.
+Uploading this must be rejected because .txt is not an accepted format.

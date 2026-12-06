@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9556
+Date: 21-05-2026
+Vendor: Bhandari-Atwal
+GSTIN: 09IIPNA1848Z1ZN
+Item | Qty | Rate
+Machinery Unit | 25 | 485000
+Taxable Value: 12,125,000.00
+CGST: 1,091,250.00 | SGST: 1,091,250.00 | IGST: 0.00
+TOTAL: 14,307,500.00

@@ -1,0 +1,9 @@
+TAX INVOICE: INV-6407
+Date: 31-03-2026
+Vendor: Chawla, Pathak and Nazareth
+GSTIN: 07JBEXP6530I1ZB
+Item | Qty | Rate
+Voluptate Exercitationem | 7 | 480
+Taxable Value: 3,360.00
+CGST: 84.00 | SGST: 84.00 | IGST: 0.00
+TOTAL: 3,528.00

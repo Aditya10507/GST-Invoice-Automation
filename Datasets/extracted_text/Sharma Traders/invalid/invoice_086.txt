@@ -1,0 +1,11 @@
+TAX INVOICE: INV-8618
+Date: 24-06-2026
+Vendor: Chowdhury, Ravel and Zacharia
+GSTIN: 07XKNBE4633R1ZL
+Item | Qty | Rate
+Minus Similique | 10 | 4800
+Placeat Illo | 2 | 150
+Ea Occaecati | 5 | 275
+Taxable Value: 49,675.00
+CGST: 2,980.50 | SGST: 2,980.50 | IGST: 0.00
+TOTAL: 56,136.00

@@ -1,0 +1,11 @@
+TAX INVOICE: INV-4240
+Date: 25-10-2026
+Vendor: Parmer, Sridhar and Sarna
+GSTIN: 07UHPVX3430O1ZI
+Item | Qty | Rate
+Iure In | 10 | 480
+Ratione Quidem | 5 | 275
+Provident Iure | 6 | 480
+Taxable Value: 9,055.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,629.90
+TOTAL: 10,684.90

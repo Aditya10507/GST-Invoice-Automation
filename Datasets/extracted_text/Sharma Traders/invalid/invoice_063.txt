@@ -1,0 +1,11 @@
+TAX INVOICE: INV-9596
+Date: 28-09-2026
+Vendor: Chatterjee-Goda
+GSTIN: 09XJATC6697Z1ZX
+Item | Qty | Rate
+Nulla Adipisci | 6 | 275
+Vitae Maxime | 3 | 1250
+Minus Facilis | 5 | 480
+Taxable Value: 7,800.00
+CGST: 0.00 | SGST: 0.00 | IGST: 936.00
+TOTAL: 8,736.00

@@ -1,0 +1,12 @@
+Tax Invoice
+Invoice Serial No. 2393
+Invoice Date 03-07-2026
+Supplier Name Chanda-Padmanabhan
+Supplier GSTIN 33HLOAC4669G1ZD
+Description | Quantity | Unit Price
+Debitis Illum | 5 | 2400
+Amount Before Tax 12,000.00
+Central Tax 300.00
+State Tax 300.00
+Integrated Tax 0.00
+Net Amount Payable 12,600.00

@@ -1,0 +1,13 @@
+Tax Invoice
+Invoice Serial No. 6302
+Invoice Date 03-12-2026
+Supplier Name Ravel LLC
+Supplier GSTIN 19RUQDY8390T1Z7
+Description | Quantity | Unit Price
+Expedita Molestias | 4 | 3600
+Sint Dolorem | 8 | 480
+Amount Before Tax 18,240.00
+Central Tax 0.00
+State Tax 0.00
+Integrated Tax 3,283.20
+Net Amount Payable 21,523.20

@@ -1,0 +1,14 @@
+Tax Invoice
+Invoice Serial No. 9248
+Invoice Date 03-04-2026
+Supplier Name Buch, Pall and Gole
+Supplier GSTIN 27VAPQO4337K1ZX
+Description | Quantity | Unit Price
+Nulla Fugiat | 1 | 275
+Qui Recusandae | 1 | 1250
+Cupiditate Inventore | 2 | 960
+Amount Before Tax 3,445.00
+Central Tax 206.70
+State Tax 206.70
+Integrated Tax 0.00
+Net Amount Payable 3,858.40

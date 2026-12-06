@@ -1,0 +1,9 @@
+TAX INVOICE: INV-2512
+Date: 29-08-2026
+Vendor: Bhandari-Kala
+GSTIN: 29QXWNM4099W1ZX
+Item | Qty | Rate
+Reiciendis Neque | 3 | 1250
+Taxable Value: 3,750.00
+CGST: 225.00 | SGST: 225.00 | IGST: 0.00
+TOTAL: 4,200.00

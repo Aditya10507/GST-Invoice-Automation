@@ -1,0 +1,11 @@
+TAX INVOICE: INV-9295
+Date: 30-07-2026
+Vendor: Radhakrishnan PLC
+GSTIN: 36LRPRI5896C1Z3
+Item | Qty | Rate
+Tenetur Harum | 2 | 2400
+Eum Debitis | 5 | 150
+Iusto Ducimus | 7 | 4800
+Taxable Value: 39,150.00
+CGST: 3,523.50 | SGST: 3,523.50 | IGST: 7,047.00
+TOTAL: 53,244.00

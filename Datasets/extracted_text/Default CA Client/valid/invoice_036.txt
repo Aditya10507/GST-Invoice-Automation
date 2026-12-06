@@ -1,0 +1,9 @@
+TAX INVOICE: INV-4942
+Date: 27-11-2026
+Vendor: De, Kulkarni and Wali
+GSTIN: 24OFGQJ6769N1ZH
+Item | Qty | Rate
+Impedit Esse | 10 | 150
+Taxable Value: 1,500.00
+CGST: 135.00 | SGST: 135.00 | IGST: 0.00
+TOTAL: 1,770.00

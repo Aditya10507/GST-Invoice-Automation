@@ -1,0 +1,11 @@
+TAX INVOICE: INV-1017
+Date: 12-04-2026
+Vendor: Bal Inc
+GSTIN: 29LKJRR9240K1ZK
+Item | Qty | Rate
+Optio Natus | 7 | 150
+Numquam Modi | 9 | 4800
+Doloribus Ad | 10 | 4800
+Taxable Value: 92,250.00
+CGST: 0.00 | SGST: 0.00 | IGST: 11,070.00
+TOTAL: 103,320.00

@@ -1,0 +1,11 @@
+TAX INVOICE: INV-5938
+Date: 25-08-2026
+Vendor: Mitra, Jhaveri and Krish
+GSTIN: 09JQCZV3818I1ZX
+Item | Qty | Rate
+Repudiandae Atque | 3 | 150
+Consequatur Repudiandae | 2 | 480
+At Corporis | 8 | 480
+Taxable Value: 5,250.00
+CGST: 0.00 | SGST: 0.00 | IGST: 945.00
+TOTAL: 6,945.00

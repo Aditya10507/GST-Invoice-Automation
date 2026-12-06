@@ -1,0 +1,11 @@
+TAX INVOICE: INV-4595
+Date: 08-07-2026
+Vendor: Choudhary, Mody and Ratta
+GSTIN: 27TZGWA8766U1ZX
+Item | Qty | Rate
+Ullam Autem | 1 | 150
+Corrupti Deleniti | 1 | 4800
+Culpa Aliquid | 9 | 480
+Taxable Value: 9,270.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,668.60
+TOTAL: 11,748.60

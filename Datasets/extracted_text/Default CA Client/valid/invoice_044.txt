@@ -1,0 +1,11 @@
+TAX INVOICE: INV-8361
+Date: 23-08-2026
+Vendor: Chada-Amble
+GSTIN: 33PLRBL2605E1ZQ
+Item | Qty | Rate
+Cumque Similique | 4 | 960
+Cum Cupiditate | 1 | 1250
+Sit Asperiores | 6 | 960
+Taxable Value: 10,850.00
+CGST: 0.00 | SGST: 0.00 | IGST: 542.50
+TOTAL: 11,392.50

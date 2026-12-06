@@ -1,0 +1,11 @@
+TAX INVOICE: INV-2619
+Date: 13-04-2026
+Vendor: Kata Group
+GSTIN: 24LKPJV4576R1ZQ
+Item | Qty | Rate
+Totam Praesentium | 8 | 3600
+Omnis Voluptates | 10 | 960
+Fuga Enim | 6 | 150
+Taxable Value: 39,300.00
+CGST: 0.00 | SGST: 0.00 | IGST: 1,965.00
+TOTAL: 41,265.00

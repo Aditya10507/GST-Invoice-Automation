@@ -1,0 +1,11 @@
+TAX INVOICE: INV-9600
+Date: 27-09-2026
+Vendor: Bora-Bajaj
+GSTIN: 27VYRBB1295U1Z3
+Item | Qty | Rate
+Quas Repellat | 2 | 480
+Ex Officiis | 8 | 960
+Occaecati Quia | 4 | 2400
+Taxable Value: 18,240.00
+CGST: 1,641.60 | SGST: 2,017.60 | IGST: 0.00
+TOTAL: 21,899.20

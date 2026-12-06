@@ -1,0 +1,9 @@
+TAX INVOICE: INV-9237
+Date: 31-03-2026
+Vendor: Minhas PLC
+GSTIN: 07FQKGV3148F1ZU
+Item | Qty | Rate
+Ratione Quae | 7 | 150
+Taxable Value: 1,050.00
+CGST: 0.00 | SGST: 0.00 | IGST: 126.00
+TOTAL: 1,176.00

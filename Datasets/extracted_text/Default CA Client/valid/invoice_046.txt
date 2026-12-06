@@ -1,0 +1,10 @@
+TAX INVOICE: INV-8396
+Date: 06-07-2026
+Vendor: Nath, Jain and Bahl
+GSTIN: 07JRRDE3435H1Z7
+Item | Qty | Rate
+Consequatur Quos | 4 | 3600
+Iure Iusto | 5 | 1250
+Taxable Value: 20,650.00
+CGST: 0.00 | SGST: 0.00 | IGST: 2,478.00
+TOTAL: 23,128.00

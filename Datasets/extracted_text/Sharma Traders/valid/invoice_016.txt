@@ -1,0 +1,10 @@
+TAX INVOICE: INV-3065
+Date: 22-08-2026
+Vendor: Nadkarni LLC
+GSTIN: 09MHIXU3603J1ZC
+Item | Qty | Rate
+Repellendus Quae | 6 | 3600
+Occaecati Modi | 9 | 4800
+Taxable Value: 64,800.00
+CGST: 1,620.00 | SGST: 1,620.00 | IGST: 0.00
+TOTAL: 68,040.00

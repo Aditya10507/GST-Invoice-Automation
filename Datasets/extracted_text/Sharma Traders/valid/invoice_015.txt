@@ -1,0 +1,11 @@
+TAX INVOICE: INV-3668
+Date: 02-09-2026
+Vendor: Venkataraman Group
+GSTIN: 07ZBQDY4608C1ZM
+Item | Qty | Rate
+Error Modi | 4 | 960
+Quibusdam A | 1 | 960
+Animi Veniam | 6 | 2400
+Taxable Value: 19,200.00
+CGST: 480.00 | SGST: 480.00 | IGST: 0.00
+TOTAL: 20,160.00

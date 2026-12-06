@@ -1,0 +1,11 @@
+TAX INVOICE: INV-7550
+Date: 29-07-2026
+Vendor: Grover-Munshi
+GSTIN: 36MCDQE5795F1ZE
+Item | Qty | Rate
+Neque Earum | 10 | 1250
+Dolorem Eligendi | 7 | 3600
+Voluptatum Illo | 1 | 3600
+Taxable Value: 41,300.00
+CGST: 2,478.00 | SGST: 2,478.00 | IGST: 0.00
+TOTAL: 46,256.00

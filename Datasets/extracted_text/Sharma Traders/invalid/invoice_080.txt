@@ -1,0 +1,10 @@
+TAX INVOICE: INV-2638
+Date: 16-06-2026
+Vendor: Mangat, Pandey and Sandal
+GSTIN: 27MCMUG5488M1ZJ
+Item | Qty | Rate
+Excepturi Esse | 7 | 150
+Occaecati Ducimus | 8 | 150
+Taxable Value: 2,250.00
+CGST: 0.00 | SGST: 0.00 | IGST: 112.50
+TOTAL: 2,443.50

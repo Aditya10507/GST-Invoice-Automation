@@ -1,0 +1,10 @@
+TAX INVOICE: INV-6899
+Date: 20-09-2026
+Vendor: Aurora, Chawla and Jani
+GSTIN: 33LDWMA7838M1ZX
+Item | Qty | Rate
+Distinctio Est | 6 | 2400
+Natus Excepturi | 9 | 480
+Taxable Value: 18,720.00
+CGST: 0.00 | SGST: 0.00 | IGST: 2,246.40
+TOTAL: 20,966.40

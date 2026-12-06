@@ -1,0 +1,9 @@
+TAX INVOICE: INV-3329
+Date: 11-10-2026
+Vendor: Mandal, Kant and Mander
+GSTIN: 09HGEQT5512E1ZA
+Item | Qty | Rate
+Nihil Tempore | 1 | 480
+Taxable Value: 480.00
+CGST: 43.20 | SGST: 43.20 | IGST: 0.00
+TOTAL: 566.40

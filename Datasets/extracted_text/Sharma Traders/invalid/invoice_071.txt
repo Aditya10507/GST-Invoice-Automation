@@ -1,0 +1,10 @@
+TAX INVOICE: INV-6415
+Date: 17-04-2026
+Vendor: Gera-Mani
+GSTIN: 07CUNOF3857R1ZP
+Item | Qty | Rate
+Rerum Tempore | 4 | 960
+Ab Ad | 2 | 275
+Taxable Value: 4,390.00
+CGST: 395.10 | SGST: 395.10 | IGST: 790.20
+TOTAL: 5,970.40
