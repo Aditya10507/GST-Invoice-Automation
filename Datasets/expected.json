@@ -3865,13 +3865,11 @@
       },
       "expected_financial_year": "2026-27",
       "expected_validation": {
-        "is_valid": false,
-        "status": "Needs Review",
-        "rules": [
-          "extraction_incomplete"
-        ]
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
       },
-      "note": "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 and the missing-amounts check flags it."
+      "note": "Second supported layout: reads Supplier Name, Invoice Serial No., Amount Before Tax, Central/State/Integrated Tax and Net Amount Payable."
     },
     {
       "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_138.pdf",
@@ -3894,13 +3892,11 @@
       },
       "expected_financial_year": "2026-27",
       "expected_validation": {
-        "is_valid": false,
-        "status": "Needs Review",
-        "rules": [
-          "extraction_incomplete"
-        ]
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
       },
-      "note": "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 and the missing-amounts check flags it."
+      "note": "Second supported layout: reads Supplier Name, Invoice Serial No., Amount Before Tax, Central/State/Integrated Tax and Net Amount Payable."
     },
     {
       "file": "synthetic_invoices/Sharma Traders/edge_cases/invoice_139.pdf",
@@ -4134,13 +4130,11 @@
       },
       "expected_financial_year": "2026-27",
       "expected_validation": {
-        "is_valid": false,
-        "status": "Needs Review",
-        "rules": [
-          "extraction_incomplete"
-        ]
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
       },
-      "note": "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 and the missing-amounts check flags it."
+      "note": "Second supported layout: reads Supplier Name, Invoice Serial No., Amount Before Tax, Central/State/Integrated Tax and Net Amount Payable."
     },
     {
       "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_148.pdf",
@@ -4163,13 +4157,11 @@
       },
       "expected_financial_year": "2026-27",
       "expected_validation": {
-        "is_valid": false,
-        "status": "Needs Review",
-        "rules": [
-          "extraction_incomplete"
-        ]
+        "is_valid": true,
+        "status": "Valid",
+        "rules": []
       },
-      "note": "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 and the missing-amounts check flags it."
+      "note": "Second supported layout: reads Supplier Name, Invoice Serial No., Amount Before Tax, Central/State/Integrated Tax and Net Amount Payable."
     },
     {
       "file": "synthetic_invoices/Default CA Client/edge_cases/invoice_149.pdf",

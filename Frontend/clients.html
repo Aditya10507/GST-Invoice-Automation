@@ -11,6 +11,7 @@
 <div class="bg-white p-6 rounded-lg shadow mb-6">
     <h3 class="text-lg font-semibold mb-4">Add New Client</h3>
     <form action="/clients" method="post" class="flex gap-4">
+        <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
         <input type="text" name="name" placeholder="e.g. Sharma Traders" required
                class="border p-2 rounded flex-1">
         <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">

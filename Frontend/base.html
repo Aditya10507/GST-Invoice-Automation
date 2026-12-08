@@ -2,12 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GST Invoice Inbox</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/assets/tailwind.js"></script>
 </head>
 <body class="bg-gray-100 text-gray-800">
-    <nav class="bg-blue-600 text-white p-4 shadow-md">
+    <nav class="bg-blue-600 text-white px-6 py-4 shadow-md flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-xl font-bold">GST Invoice Inbox - CA Firm</h1>
+        {% if staff %}
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+            <a href="/" class="hover:underline">Inbox</a>
+            <a href="/clients" class="hover:underline">Clients</a>
+            <a href="/audit" class="hover:underline">Audit</a>
+            <a href="/staff" class="hover:underline">Staff</a>
+            <span class="text-blue-100">{{ staff }}</span>
+            <a href="/logout" class="bg-blue-700 px-3 py-1 rounded hover:bg-blue-800">Logout</a>
+        </div>
+        {% endif %}
     </nav>
     <main class="container mx-auto p-6">
         {% block content %}{% endblock %}

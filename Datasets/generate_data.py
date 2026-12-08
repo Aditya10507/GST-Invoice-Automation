@@ -481,13 +481,13 @@ def add_edge_set(ds: Dataset, client: str, other_client_pool: list):
     ds.add_invoice(client, EDGE_CATEGORY, build_invoice("exempt"))
     ds.add_invoice(client, EDGE_CATEGORY, build_invoice("missing_gstin"), layout="missing_gstin")
 
-    # A different layout: the parser can only read the GSTIN from it.
+    # A different but supported layout: supplier/invoice labels and tax names.
     for _ in range(2):
         data = build_invoice("alt_layout")
-        data["rules"] = ["extraction_incomplete"]
+        data["rules"] = []
         data["note"] = (
-            "Unsupported layout: the parser reads only the GSTIN, every amount becomes 0 "
-            "and the missing-amounts check flags it."
+            "Second supported layout: reads Supplier Name, Invoice Serial No., "
+            "Amount Before Tax, Central/State/Integrated Tax and Net Amount Payable."
         )
         ds.add_invoice(client, EDGE_CATEGORY, data, layout="alt")
 

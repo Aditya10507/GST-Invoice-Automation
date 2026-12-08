@@ -17,8 +17,10 @@ Datasets/
     <client>/<category>/invoice_001.txt
 ```
 
-Clients are `Sharma Traders` and `Default CA Client`, the two clients the app seeds on
-first start. Each has 75 invoice files, 150 in total.
+The dataset uses `Sharma Traders` and `Default CA Client`. A fresh database seeds only
+`Default CA Client`, so add `Sharma Traders` on the Clients page before using its files.
+Each client has 75 invoice files plus 3 malformed files; the dataset has 150 invoices
+and 6 malformed files in total (156 entries in `expected.json`).
 
 ## What is covered
 
@@ -26,7 +28,7 @@ first start. Each has 75 invoice files, 150 in total.
 |---|---|---|
 | `valid` | 60 | intra-state (CGST = SGST) and inter-state (IGST only), 5 / 12 / 18 % rates, 16 noisy JPG scans |
 | `invalid` | 70 | invalid GSTIN checksum, IGST together with CGST/SGST, CGST ≠ SGST, wrong total, several errors in one file, duplicates |
-| `edge_cases` | 20 | 31-03-2026 vs 01-04-2026 financial year boundary, crore-level amounts, exempt supply, missing GSTIN, an unsupported layout, cross-client same invoice number, PDF with no text |
+| `edge_cases` | 20 | 31-03-2026 vs 01-04-2026 financial year boundary, crore-level amounts, exempt supply, missing GSTIN, a second layout, cross-client same invoice number, PDF with no text |
 | `malformed` | 6 | corrupt PDF, AES-locked PDF, `.txt` file |
 
 `expected.json` holds one entry per file:
@@ -75,11 +77,23 @@ first. Files are numbered in generation order, so uploading in filename order is
   reads those through OCR, so their real extraction can differ.
 - `vendor_name` is stored as printed, while the parser upper-cases the whole document.
   Compare vendor names case-insensitively.
-- `alt_layout` files are deliberately outside the layout the parser understands: only the
-  GSTIN is read, every amount becomes 0 and the invoice passes validation. They are the
-  honest measure of how far extraction generalises, and the clearest gap to fix.
+- `alt_layout` files use the second supported layout (Supplier Name, Invoice Serial No.,
+  Amount Before Tax, Central/State/Integrated Tax, Net Amount Payable). They extract and
+  validate normally; use them to check the second layout.
 - A missing GSTIN is stored as `""` in the manifest (nothing was printed) while the parser
   reports `UNKNOWN`; both lead to the same GSTIN error.
+
+## Measuring accuracy
+
+Run the bundled evaluator from the repository root:
+
+```bash
+python Datasets/evaluate.py          # text PDFs
+python Datasets/evaluate.py --ocr    # text PDFs and scans
+```
+
+It reports per-field extraction accuracy and validation accuracy against
+`expected.json`. Duplicate detection is excluded because it needs a live database.
 
 ## Rebuilding
 

@@ -24,9 +24,23 @@
             {% else %}
             <span class="bg-red-100 text-red-800 px-2 py-1 rounded font-medium">Needs Review</span>
             {% endif %}
+            <span class="px-2 py-1 rounded font-medium {% if inv.approved %}bg-green-600 text-white{% else %}bg-amber-100 text-amber-800{% endif %}">
+                {% if inv.approved %}Approved{% else %}Not approved{% endif %}
+            </span>
         </div>
     </div>
-    <a href="/?client_id={{ inv.client_id }}" class="text-blue-600 hover:underline">&larr; Back to Dashboard</a>
+    <div class="flex items-center gap-3">
+        {% if inv.validation_status == "Valid" %}
+        <form action="/review/{{ inv.id }}/approve" method="post">
+            <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+            <input type="hidden" name="client_id" value="{{ inv.client_id }}">
+            <button type="submit" class="text-sm px-3 py-2 rounded border border-green-600 text-green-700 hover:bg-green-50">
+                {% if inv.approved %}Withdraw approval{% else %}Approve for export{% endif %}
+            </button>
+        </form>
+        {% endif %}
+        <a href="/?client_id={{ inv.client_id }}" class="text-blue-600 hover:underline">&larr; Back to Dashboard</a>
+    </div>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -80,6 +94,7 @@
         {% endif %}
 
         <form action="/review/{{ inv.id }}?client_id={{ inv.client_id }}" method="post" class="space-y-5">
+            <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
 
             <!-- Identity fields -->
             <fieldset class="space-y-3">
@@ -107,6 +122,13 @@
                            style="text-transform: uppercase;"
                            class="border p-2 rounded w-full font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     <p id="gstin-count" class="text-xs mt-1 text-gray-500">0 / 15 characters</p>
+                </div>
+                <div>
+                    <label for="place_of_supply" class="block text-sm font-medium">Place of Supply (state code)</label>
+                    <input id="place_of_supply" name="place_of_supply" value="{{ inv.place_of_supply }}"
+                           placeholder="e.g. 27" maxlength="2"
+                           class="border p-2 rounded w-full font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <p class="text-xs mt-1 text-gray-500">Compared with the first two digits of the GSTIN.</p>
                 </div>
             </fieldset>
 
@@ -146,12 +168,14 @@
                 <div id="math-check" aria-live="polite" class="text-sm rounded p-2 border bg-gray-50 text-gray-600"></div>
             </fieldset>
 
-            <!-- Audit attribution -->
-            <div>
-                <label for="changed_by" class="block text-sm font-medium">Your Name (for audit log)</label>
-                <input id="changed_by" name="changed_by" value="staff" required
-                       class="border p-2 rounded w-full focus:ring-2 focus:ring-blue-500 focus:outline-none">
-            </div>
+            <!-- Line items -->
+            <fieldset>
+                <legend class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Line Items</legend>
+                <p class="text-xs text-gray-500 mb-2">One line per item: description | quantity | rate</p>
+                <textarea name="line_items" rows="4"
+                          class="border p-2 rounded w-full font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                          placeholder="Widget | 2 | 500.00">{{ line_items_text }}</textarea>
+            </fieldset>
 
             <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full font-medium">
                 Save &amp; Re-validate

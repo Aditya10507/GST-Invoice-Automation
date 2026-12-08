@@ -3,14 +3,14 @@ services:
     build: .
     container_name: gst-invoice-inbox
     ports:
-      - "8000:8000"
+      # Bind to localhost only; the app is not exposed to the LAN.
+      - "127.0.0.1:8000:8000"
     volumes:
-      # Persist the database file (Capital 'B' in Backend)
-      - ./Backend/gst_inbox.db:/app/Backend/gst_inbox.db
-      # Persist uploaded files
-      - ./Backend/uploads:/app/Backend/uploads
-      # Persist the watched folder
-      - ./Backend/watched_folder:/app/Backend/watched_folder
+      # One folder holds the database, uploads and watched folders.
+      - ./data:/app/data
     environment:
       - PYTHONUNBUFFERED=1
+      - DATA_DIR=/app/data
+      - SESSION_SECRET=${SESSION_SECRET:-change-this-in-production}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin123}
     restart: unless-stopped

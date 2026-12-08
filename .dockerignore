@@ -14,5 +14,8 @@ __pycache__
 .env.*
 Backend/uploads
 Backend/watched_folder
+Backend/backups
+data
 Datasets
 *.log
+*.zip

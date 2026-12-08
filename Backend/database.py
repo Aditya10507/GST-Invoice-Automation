@@ -5,7 +5,9 @@ from datetime import datetime
 from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, Text, ForeignKey, Boolean, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-engine = create_engine("sqlite:///./gst_inbox.db", connect_args={"check_same_thread": False})
+from config import DB_PATH
+
+engine = create_engine(f"sqlite:///{DB_PATH.as_posix()}", connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
@@ -47,14 +49,25 @@ class Invoice(Base):
     sgst = Column(Float)
     igst = Column(Float)
     total = Column(Float)
+    place_of_supply = Column(String, default="")
+    line_items = Column(Text, default="[]")
     validation_status = Column(String, default="pending")
     validation_errors = Column(Text, default="[]")
+    approved = Column(Boolean, default=False)
 
     @property
     def error_list(self):
-        if not self.validation_errors:
+        try:
+            return json.loads(self.validation_errors or "[]")
+        except (TypeError, ValueError):
             return []
-        return json.loads(self.validation_errors)
+
+    @property
+    def line_item_list(self):
+        try:
+            return json.loads(self.line_items or "[]")
+        except (TypeError, ValueError):
+            return []
 
 class AuditLog(Base):
     __tablename__ = "audit_logs"
@@ -70,13 +83,22 @@ Base.metadata.create_all(bind=engine)
 
 # create_all() never changes an existing table, so add columns introduced after
 # the first release in place (SQLite has no migration tool in this project).
-def ensure_column(table: str, column: str, ddl_type: str):
+def ensure_column(table: str, column: str, ddl_type: str) -> bool:
+    """Adds a column if it is missing. Returns True when it was added."""
     with engine.begin() as conn:
         existing = {row[1] for row in conn.execute(text(f"PRAGMA table_info({table})"))}
-        if column not in existing:
-            conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl_type}"))
+        if column in existing:
+            return False
+        conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl_type}"))
+        return True
 
 try:
     ensure_column("documents", "error_message", "TEXT")
+    ensure_column("invoices", "place_of_supply", "TEXT DEFAULT ''")
+    ensure_column("invoices", "line_items", "TEXT DEFAULT '[]'")
+    # Existing clean invoices were already exportable before approval existed.
+    if ensure_column("invoices", "approved", "INTEGER DEFAULT 0"):
+        with engine.begin() as conn:
+            conn.execute(text("UPDATE invoices SET approved = 1 WHERE validation_status = 'Valid'"))
 except Exception as e:
-    print(f"Could not update the documents table: {e}")
+    print(f"Could not update the database schema: {e}")

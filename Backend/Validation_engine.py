@@ -1,5 +1,7 @@
 # Backend/Validation_engine.py
 
+from datetime import datetime
+
 from database import Invoice
 
 
@@ -13,6 +15,10 @@ def validate_gstin_format(gstin: str) -> list[str]:
     if not gstin or len(gstin) != 15:
         errors.append("GSTIN must be exactly 15 characters long.")
         return errors
+
+    valid_states = {f"{code:02d}" for code in range(1, 39)} | {"97", "99"}
+    if gstin[:2] not in valid_states:
+        errors.append(f"Invalid GSTIN state code '{gstin[:2]}'.")
 
     # Map characters to numbers (0-9 -> 0-9, A-Z -> 10-35)
     char_map = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -63,6 +69,43 @@ def normalize_gstin(gstin: str) -> str:
 
 
 # ==========================================
+# BLOCK 1.6: Date & Place of Supply
+# ==========================================
+def validate_date(date_str: str) -> list[str]:
+    """Accepts only a real DD-MM-YYYY date."""
+    try:
+        datetime.strptime(date_str, "%d-%m-%Y")
+        return []
+    except (TypeError, ValueError):
+        return [f"Date Error: '{date_str}' is not a valid DD-MM-YYYY date."]
+
+
+def validate_state(gstin: str, place_of_supply: str,
+                   cgst: float, sgst: float, igst: float) -> list[str]:
+    """Compares the GSTIN state code with the place of supply."""
+    if not place_of_supply or len(gstin) != 15 or not gstin[:2].isdigit():
+        return []
+    if cgst + sgst + igst <= 0:          # exempt supply: no split to check
+        return []
+
+    supplier_state = gstin[:2]
+    if supplier_state == place_of_supply:
+        errors = []
+        if igst > 0:
+            errors.append(f"State Error: intra-state supply (state {place_of_supply}) must not have IGST.")
+        if cgst <= 0 or sgst <= 0:
+            errors.append("State Error: intra-state supply needs both CGST and SGST.")
+        return errors
+
+    errors = []
+    if cgst > 0 or sgst > 0:
+        errors.append(f"State Error: inter-state supply (supplier {supplier_state} to {place_of_supply}) must not have CGST/SGST.")
+    if igst <= 0:
+        errors.append("State Error: inter-state supply needs IGST.")
+    return errors
+
+
+# ==========================================
 # BLOCK 2: Tax Logic & Compliance
 # ==========================================
 def validate_tax_logic(cgst: float, sgst: float, igst: float) -> list[str]:
@@ -96,10 +139,31 @@ def validate_math(taxable_value: float, cgst: float, sgst: float, igst: float, t
     return errors
 
 
-def validate_extraction(taxable_value: float, cgst: float, sgst: float, igst: float) -> list[str]:
-    """Flags an invoice where no amounts at all could be read."""
+def validate_extraction(taxable_value: float, cgst: float, sgst: float, igst: float,
+                        invoice_no: str = "", vendor_name: str = "") -> list[str]:
+    """Flags an invoice where key fields could not be read."""
+    errors = []
+    if not invoice_no or invoice_no.upper() == "UNKNOWN":
+        errors.append("Extraction Error: invoice number could not be read.")
+    if not vendor_name or vendor_name.upper() == "UNKNOWN":
+        errors.append("Extraction Error: vendor name could not be read.")
     if taxable_value == 0 and cgst == 0 and sgst == 0 and igst == 0:
-        return ["Extraction Error: no taxable value or tax could be read."]
+        errors.append("Extraction Error: no taxable value or tax could be read.")
+    return errors
+
+
+def _line_value(item, key: str) -> float:
+    value = item.get(key, 0) if isinstance(item, dict) else getattr(item, key, 0)
+    return float(value or 0)
+
+
+def validate_line_totals(taxable_value: float, line_items: list) -> list[str]:
+    """Checks that quantity x rate on each line adds up to the taxable value."""
+    if not line_items:
+        return []
+    line_total = sum(_line_value(item, "quantity") * _line_value(item, "rate") for item in line_items)
+    if abs(round(line_total, 2) - taxable_value) > 0.05:
+        return [f"Line Error: line items add up to ₹{line_total:.2f}, but taxable value is ₹{taxable_value:.2f}."]
     return []
 
 
@@ -114,6 +178,8 @@ def validate_duplicates(invoice_no: str, date: str, client_id: int,
     exclude_id skips the invoice's own record when re-validating an edit.
     """
     errors = []
+    if db_session is None:               # offline evaluation has no database
+        return errors
 
     query = db_session.query(Invoice).filter(
         Invoice.client_id == client_id,
@@ -141,18 +207,27 @@ def run_full_validation(invoice_data: dict, client_id: int, financial_year: str,
     """Runs all validation blocks and returns a structured report."""
     all_errors = []
 
+    all_errors.extend(validate_date(invoice_data.get("date", "")))
     all_errors.extend(validate_gstin_format(invoice_data.get("gstin", "")))
 
     all_errors.extend(validate_tax_logic(
+        invoice_data.get("cgst", 0), invoice_data.get("sgst", 0), invoice_data.get("igst", 0)))
+
+    all_errors.extend(validate_state(
+        invoice_data.get("gstin", ""), invoice_data.get("place_of_supply", ""),
         invoice_data.get("cgst", 0), invoice_data.get("sgst", 0), invoice_data.get("igst", 0)))
 
     all_errors.extend(validate_math(
         invoice_data.get("taxable_value", 0), invoice_data.get("cgst", 0),
         invoice_data.get("sgst", 0), invoice_data.get("igst", 0), invoice_data.get("total", 0)))
 
+    all_errors.extend(validate_line_totals(
+        invoice_data.get("taxable_value", 0), invoice_data.get("line_items", [])))
+
     all_errors.extend(validate_extraction(
         invoice_data.get("taxable_value", 0), invoice_data.get("cgst", 0),
-        invoice_data.get("sgst", 0), invoice_data.get("igst", 0)))
+        invoice_data.get("sgst", 0), invoice_data.get("igst", 0),
+        invoice_data.get("invoice_no", ""), invoice_data.get("vendor_name", "")))
 
     all_errors.extend(validate_duplicates(
         invoice_data.get("invoice_no", ""), invoice_data.get("date", ""),

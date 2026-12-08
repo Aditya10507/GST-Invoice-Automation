@@ -16,8 +16,8 @@ RUN pip install --no-cache-dir --default-timeout=1000 -r requirements.txt
 # Copy the entire project into the container
 COPY . .
 
-# Ensure the directories exist inside the container (Capital 'B' in Backend)
-RUN mkdir -p /app/Backend/uploads /app/Backend/watched_folder
+# Persistent data lives in /app/data (mounted by docker-compose).
+RUN mkdir -p /app/data
 
 # Set working directory to Backend so 'main:app' works
 WORKDIR /app/Backend

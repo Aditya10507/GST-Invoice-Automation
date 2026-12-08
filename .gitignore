@@ -16,11 +16,19 @@ __pycache__/
 *.p12
 
 # Local runtime data (databases, uploads, watched folder)
+data/
 *.db
 *.sqlite
 *.sqlite3
 Backend/uploads/
 Backend/watched_folder/
+Backend/backups/
+
+# Build output and runtime files
+build/
+dist/
+*.spec
+*.zip
 
 # Logs
 *.log

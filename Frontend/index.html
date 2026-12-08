@@ -2,41 +2,67 @@
 {% block content %}
 
 <!-- BLOCK 1: Status counts -->
-<div class="grid grid-cols-3 gap-4 mb-6">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     <div class="bg-white p-4 rounded-lg shadow text-center">
         <p class="text-3xl font-bold">{{ counts.total }}</p>
         <p class="text-gray-500">Total Invoices</p>
     </div>
     <div class="bg-white p-4 rounded-lg shadow text-center">
         <p class="text-3xl font-bold text-green-600">{{ counts.valid }}</p>
-        <p class="text-gray-500">Valid (Export-ready)</p>
+        <p class="text-gray-500">Valid</p>
     </div>
     <div class="bg-white p-4 rounded-lg shadow text-center">
         <p class="text-3xl font-bold text-red-600">{{ counts.review }}</p>
         <p class="text-gray-500">Needs Review</p>
     </div>
-</div>
-
-<!-- BLOCK 2: Client filter + management links -->
-<div class="bg-white p-4 rounded-lg shadow mb-6 flex items-center justify-between">
-    <form action="/" method="get" class="flex items-center gap-3">
-        <label class="font-medium">Viewing client:</label>
-        <select name="client_id" onchange="if(this.value) this.form.submit(); else window.location.href='/'" class="border p-2 rounded">
-            <option value="">All Clients</option>
-            {% for c in clients %}
-            <option value="{{ c.id }}" {% if selected_client == c.id %}selected{% endif %}>{{ c.name }}</option>
-            {% endfor %}
-        </select>
-    </form>
-    <div class="flex gap-4 text-sm">
-        <!-- NEW: Audit Log Link -->
-        <a href="/audit{% if selected_client %}?client_id={{ selected_client }}{% endif %}" class="text-purple-600 hover:underline font-medium">Audit Logs &rarr;</a>
-        <a href="/clients" class="text-blue-600 hover:underline">Manage Clients &rarr;</a>
+    <div class="bg-white p-4 rounded-lg shadow text-center">
+        <p class="text-3xl font-bold text-blue-600">{{ doc_counts.processed }}<span class="text-lg text-gray-400">/{{ doc_counts.total }}</span></p>
+        <p class="text-gray-500">Files Processed</p>
+        {% if doc_counts.pending or doc_counts.failed %}
+        <p class="text-xs mt-1 text-gray-500">
+            {% if doc_counts.pending %}{{ doc_counts.pending }} pending{% endif %}
+            {% if doc_counts.pending and doc_counts.failed %} &middot; {% endif %}
+            {% if doc_counts.failed %}<span class="text-red-600">{{ doc_counts.failed }} failed</span>{% endif %}
+        </p>
+        {% endif %}
     </div>
 </div>
 
-<!-- BLOCK 3: Upload form (now requires a client) -->
-<!-- BLOCK 3: Upload form (now supports multiple files) -->
+<!-- BLOCK 2: Client / financial-year / status filters -->
+<div class="bg-white p-4 rounded-lg shadow mb-6">
+    <form action="/" method="get" class="flex flex-wrap items-end gap-3">
+        <div>
+            <label class="block text-sm font-medium mb-1">Client</label>
+            <select name="client_id" class="border p-2 rounded">
+                <option value="">All Clients</option>
+                {% for c in clients %}
+                <option value="{{ c.id }}" {% if selected_client == c.id %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">Financial Year</label>
+            <select name="fy" class="border p-2 rounded">
+                <option value="">All Years</option>
+                {% for year in years %}
+                <option value="{{ year }}" {% if selected_fy == year %}selected{% endif %}>{{ year }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">Status</label>
+            <select name="status" class="border p-2 rounded">
+                <option value="">All</option>
+                <option value="valid" {% if selected_status == 'valid' %}selected{% endif %}>Valid</option>
+                <option value="review" {% if selected_status == 'review' %}selected{% endif %}>Needs Review</option>
+            </select>
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Apply</button>
+        <a href="/" class="text-blue-600 hover:underline text-sm pb-2">Reset</a>
+    </form>
+</div>
+
+<!-- BLOCK 3: Upload (bulk) -->
 <div class="bg-white p-6 rounded-lg shadow mb-6">
     <h2 class="text-lg font-semibold mb-4">Upload Invoices (PDF or Image)</h2>
     {% if rejected %}
@@ -55,6 +81,7 @@
     </div>
     {% endif %}
     <form action="/upload" method="post" enctype="multipart/form-data" class="flex flex-wrap gap-4 items-end">
+        <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
         <div>
             <label class="block text-sm font-medium mb-1">Client</label>
             <select name="client_id" required class="border p-2 rounded">
@@ -64,9 +91,9 @@
             </select>
         </div>
         <div class="flex-1">
-            <label class="block text-sm font-medium mb-1">Select Files (Hold Ctrl/Cmd to select multiple)</label>
-            <!-- Added 'multiple' and changed name to 'files' -->
-            <input type="file" id="file-input" name="files" accept=".pdf,.jpg,.jpeg,.png" multiple required class="border p-2 rounded w-full">
+            <label class="block text-sm font-medium mb-1">Select Files (Ctrl/Cmd for multiple)</label>
+            <input type="file" id="file-input" name="files" accept=".pdf,.jpg,.jpeg,.png" multiple required
+                   class="border p-2 rounded w-full">
             <p id="file-count" class="text-xs text-gray-500 mt-1">No files selected</p>
         </div>
         <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
@@ -75,27 +102,26 @@
     </form>
 </div>
 
-
-
-<!-- BLOCK 4: Export buttons (scoped to the selected client) -->
+<!-- BLOCK 4: Exports (approved invoices only) -->
 <div class="bg-white p-6 rounded-lg shadow mb-6">
     <h2 class="text-lg font-semibold mb-4">Export Approved Invoices</h2>
-    <div class="flex gap-4">
-        <a href="/export/csv{% if selected_client %}?client_id={{ selected_client }}{% endif %}"
+    <div class="flex flex-wrap gap-4">
+        <a href="/export/csv?client_id={{ selected_client or '' }}&fy={{ selected_fy }}"
            class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Download CSV</a>
-        <a href="/export/tally{% if selected_client %}?client_id={{ selected_client }}{% endif %}"
+        <a href="/export/tally?client_id={{ selected_client or '' }}&fy={{ selected_fy }}"
            class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Download Tally XML</a>
-        <a href="/export/register{% if selected_client %}?client_id={{ selected_client }}{% endif %}"
+        <a href="/export/register?client_id={{ selected_client or '' }}&fy={{ selected_fy }}"
            class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800">Monthly Purchase Register</a>
     </div>
-    {% if not selected_client %}
-    <p class="text-sm text-gray-500 mt-2">Tip: pick a client above to export only that client's invoices.</p>
-    {% endif %}
+    <p class="text-sm text-gray-500 mt-2">Only invoices that are valid and approved are exported.</p>
 </div>
 
 <!-- BLOCK 5: Invoice table -->
 <div class="bg-white p-6 rounded-lg shadow">
-    <h2 class="text-lg font-semibold mb-4">Extracted Invoices</h2>
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Extracted Invoices</h2>
+        <span class="text-sm text-gray-500">{{ total }} matching invoice(s)</span>
+    </div>
     <table class="w-full text-left border-collapse">
         <thead>
             <tr class="bg-gray-50">
@@ -107,6 +133,7 @@
                 <th class="border p-2">GSTIN</th>
                 <th class="border p-2 text-right">Total</th>
                 <th class="border p-2">Status</th>
+                <th class="border p-2">Export</th>
             </tr>
         </thead>
         <tbody>
@@ -121,32 +148,60 @@
                 <td class="border p-2 text-right">₹{{ "%.2f"|format(inv.total) }}</td>
                 <td class="border p-2">
                     {% if inv.validation_status == "Valid" %}
-                        <a href="/review/{{ inv.id }}?client_id={{ inv.client_id }}" class="bg-green-100 text-green-800 text-sm px-2 py-1 rounded hover:bg-green-200">Valid</a>
+                    <a href="/review/{{ inv.id }}?client_id={{ inv.client_id }}"
+                       class="bg-green-100 text-green-800 text-sm px-2 py-1 rounded hover:bg-green-200">Valid</a>
                     {% else %}
-                        <a href="/review/{{ inv.id }}?client_id={{ inv.client_id }}" class="bg-red-100 text-red-800 text-sm px-2 py-1 rounded hover:bg-red-200 font-semibold">Needs Review &rarr;</a>
-                        <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
-                            {% for error in inv.error_list %}
-                            <li>{{ error }}</li>
-                            {% endfor %}
-                        </ul>
+                    <a href="/review/{{ inv.id }}?client_id={{ inv.client_id }}"
+                       class="bg-red-100 text-red-800 text-sm px-2 py-1 rounded hover:bg-red-200 font-semibold">Needs Review &rarr;</a>
+                    <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+                        {% for error in inv.error_list %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                </td>
+                <td class="border p-2">
+                    {% if inv.validation_status == "Valid" %}
+                    <form action="/review/{{ inv.id }}/approve" method="post">
+                        <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+                        <input type="hidden" name="client_id" value="{{ inv.client_id }}">
+                        <button type="submit" title="{% if inv.approved %}Click to withdraw approval{% else %}Approve for export{% endif %}"
+                                class="text-sm px-2 py-1 rounded {% if inv.approved %}bg-green-600 text-white{% else %}border border-green-600 text-green-700{% endif %}">
+                            {% if inv.approved %}Withdraw ✓{% else %}Approve{% endif %}
+                        </button>
+                    </form>
+                    {% else %}
+                    <span class="text-gray-400 text-sm">—</span>
                     {% endif %}
                 </td>
             </tr>
             {% else %}
             <tr>
-                <td colspan="8" class="border p-4 text-center text-gray-500">
-                    No invoices yet. Choose a client and upload a PDF or image to begin.
+                <td colspan="9" class="border p-4 text-center text-gray-500">
+                    No invoices match this view. Upload a PDF or image to begin.
                 </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+
+    {% if pages > 1 %}
+    <div class="flex items-center justify-between mt-4 text-sm">
+        <a class="text-blue-600 hover:underline {% if page == 1 %}invisible{% endif %}"
+           href="/?client_id={{ selected_client or '' }}&fy={{ selected_fy }}&status={{ selected_status }}&page={{ page - 1 }}">&larr; Previous</a>
+        <span class="text-gray-500">Page {{ page }} of {{ pages }}</span>
+        <a class="text-blue-600 hover:underline {% if page == pages %}invisible{% endif %}"
+           href="/?client_id={{ selected_client or '' }}&fy={{ selected_fy }}&status={{ selected_status }}&page={{ page + 1 }}">Next &rarr;</a>
+    </div>
+    {% endif %}
+
+    <p class="text-xs text-gray-500 mt-4">
+        Watcher: {{ "running" if watcher.alive else "starting" }}
+        {% if watcher.last_scan %} · last scan {{ watcher.last_scan }} UTC{% endif %}
+    </p>
 </div>
 
 <script>
-    document.getElementById('file-input').addEventListener('change', function(e) {
-        var count = e.target.files.length;
-        document.getElementById('file-count').textContent = count + ' file(s) selected';
+    document.getElementById('file-input').addEventListener('change', function (event) {
+        document.getElementById('file-count').textContent = event.target.files.length + ' file(s) selected';
     });
 </script>
 

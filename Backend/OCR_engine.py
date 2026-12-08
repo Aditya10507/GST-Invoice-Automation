@@ -1,25 +1,30 @@
 # Backend/OCR_engine.py
+# LiteParse runs locally on CPU. It handles images and scanned PDFs, so the
+# same parser is used for both the image path and the PDF OCR fallback.
+
+import traceback
+
 from liteparse import LiteParse
 
-# LiteParse runs on CPU; enable OCR for scanned images
-parser = LiteParse(ocr_enabled=True)
+# quiet=True stops native progress prints; a windowed app has no console and a
+# failed native print would panic instead of raising a normal Python error.
+parser = LiteParse(ocr_enabled=True, quiet=True)
+
+
+def extract_text(path: str) -> str:
+    """Returns the text LiteParse reads from an image or a scanned PDF."""
+    try:
+        result = parser.parse(path)
+        return getattr(result, "text", "") or getattr(result, "markdown", "") or str(result)
+    except (KeyboardInterrupt, SystemExit):
+        raise
+    except BaseException as e:
+        # LiteParse is native code and reports a Rust panic as a BaseException,
+        # so catch that too or one bad file would take down the upload.
+        print(f"OCR Error: {e}\n{traceback.format_exc()}")
+        return ""
+
 
 def extract_text_from_image(image_path: str) -> str:
-    """Extracts text from an image using LlamaIndex's OCRia-nano-1 via LiteParse."""
-    try:
-        # Parse the image file
-        result = parser.parse(image_path)
-        
-        # LiteParse typically returns a structured object or markdown.
-        # We extract the text content.
-        if hasattr(result, 'text'):
-            return result.text
-        elif hasattr(result, 'markdown'):
-            return result.markdown
-        else:
-            # Fallback: convert result to string
-            return str(result)
-            
-    except Exception as e:
-        print(f"OCRia-nano-1 Error: {e}")
-        return ""
+    """Kept for the image path; delegates to the shared OCR helper."""
+    return extract_text(image_path)
